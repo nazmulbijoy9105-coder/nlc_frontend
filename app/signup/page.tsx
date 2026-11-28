@@ -28,31 +28,29 @@ export default function SignupPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--navy)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-      <div className="nlc-card" style={{ width: 420, padding: 36 }}>
-        <div style={{ textAlign: 'center', marginBottom: 26 }}>
-          <div className="font-garamond" style={{ fontSize: 22, color: 'var(--navy)', marginBottom: 6 }}>Create Account</div>
-          <div style={{ fontSize: 12, color: 'var(--text3)' }}>Register a new account</div>
+    <main className="nlc-signup-shell">
+      <form className="nlc-card nlc-signup-card" onSubmit={event => { event.preventDefault(); void handleSignup() }}>
+        <header className="nlc-auth-card-heading nlc-signup-heading">
+          <h1 className="nlc-auth-card-title">Create account</h1>
+          <p>Register a new account.</p>
+        </header>
+        <div className="nlc-auth-field">
+          <label className="f-label" htmlFor="nlc-signup-name">Full name</label>
+          <input id="nlc-signup-name" className="nlc-input" autoComplete="name" placeholder="Your full name" value={fullName} onChange={event => setFullName(event.target.value)} />
         </div>
-        <div style={{ marginBottom: 14 }}>
-          <label className="f-label">Full Name</label>
-          <input className="nlc-input" placeholder="John Doe" value={fullName} onChange={e => setFullName(e.target.value)} />
+        <div className="nlc-auth-field">
+          <label className="f-label" htmlFor="nlc-signup-email">Email address</label>
+          <input id="nlc-signup-email" className="nlc-input" type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={event => setEmail(event.target.value)} />
         </div>
-        <div style={{ marginBottom: 14 }}>
-          <label className="f-label">Email</label>
-          <input className="nlc-input" type="email" placeholder="you@company.com" value={email} onChange={e => setEmail(e.target.value)} />
+        <div className="nlc-auth-field nlc-auth-field-last">
+          <label className="f-label" htmlFor="nlc-signup-password">Password</label>
+          <input id="nlc-signup-password" className="nlc-input" type="password" autoComplete="new-password" placeholder="Min 8, 1 upper, 1 digit, 1 special" value={password} onChange={event => setPassword(event.target.value)} />
         </div>
-        <div style={{ marginBottom: 14 }}>
-          <label className="f-label">Password</label>
-          <input className="nlc-input" type="password" placeholder="Min 8, 1 upper, 1 digit, 1 special" value={password} onChange={e => setPassword(e.target.value)} />
-        </div>
-        <div role="note" style={{ marginBottom: 20, fontSize: 11, lineHeight: 1.6, color: 'var(--text3)' }}>Public registrations receive the Client View Only role. Privileged staff roles and company access are granted separately by authorised administrators.</div>
-        {error && <div style={{ background: 'var(--red-bg)', border: '1px solid rgba(160,48,48,.3)', color: '#e07070', padding: '10px 14px', fontSize: 12, marginBottom: 16, borderRadius: 7 }}>{error}</div>}
-        <button className="nlc-btn-gold" onClick={handleSignup} disabled={loading}>{loading ? 'Creating...' : 'Create Account'}</button>
-        <div style={{ textAlign: 'center', marginTop: 16 }}>
-          <button onClick={() => router.push('/')} style={{ background: 'transparent', border: 'none', color: 'var(--text3)', fontSize: 12, cursor: 'pointer' }}>Back to Login</button>
-        </div>
-      </div>
-    </div>
+        <p role="note" className="nlc-signup-notice">Public registrations receive the Client View Only role. Privileged staff roles and company access are granted separately by authorised administrators.</p>
+        {error && <div role="alert" className="nlc-auth-error">{error}</div>}
+        <button type="submit" className="nlc-btn-gold nlc-auth-submit" disabled={loading} aria-busy={loading}>{loading ? 'Creating…' : 'Create account'}</button>
+        <div className="nlc-signup-back"><button type="button" onClick={() => router.push('/')}>Back to sign in</button></div>
+      </form>
+    </main>
   )
 }
