@@ -53,8 +53,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
-  background: var(--navy);
-  color: var(--nlc-white);
+  background: var(--surface);
+  color: var(--text);
   font-family: 'DM Sans', sans-serif;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -75,17 +75,19 @@ html, body {
 /* ── INPUTS (existing — keep for backward compat) ── */
 .nlc-input {
   width: 100%;
+  min-height: 44px;
   padding: 11px 14px;
-  background: var(--navy);
-  border: 1px solid var(--navy-border);
-  color: var(--nlc-white);
+  background: #fff;
+  border: 1px solid var(--border2);
+  border-radius: 7px;
+  color: #17243A;
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
   outline: none;
   transition: border 0.2s, box-shadow 0.2s;
 }
-.nlc-input:focus { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-dim); }
-.nlc-input::placeholder { color: var(--white-3); }
+.nlc-input:focus { border-color: #B08B2E; box-shadow: 0 0 0 3px rgba(200,168,75,.16); }
+.nlc-input::placeholder { color: #7B8798; }
 
 /* ── BUTTONS (existing + premium) ── */
 .nlc-btn-gold {
@@ -176,8 +178,9 @@ html, body {
 .badge-yellow, .badge-pill.badge-yellow { background: var(--yellow-bg); color: var(--yellow); }
 .badge-red, .badge-pill.badge-red { background: var(--red-bg); color: #e07070; }
 .badge-black, .badge-pill.badge-black { background: #111; color: #fff; }
-.badge-neutral, .badge-pill.badge-neutral { background: var(--white-4); color: var(--white-2); }
-.badge-not_evaluated, .badge-pill.badge-not_evaluated { background: var(--white-4); color: var(--white-2); }
+.badge-neutral, .badge-pill.badge-neutral { background: #EEF1F5; color: #465366; }
+.badge-not_evaluated, .badge-pill.badge-not_evaluated { background: #EEF1F5; color: #465366; }
+.badge-red, .badge-pill.badge-red { background: #FEECEC; color: #A52A2A; }
 
 /* ── SECTION LABELS ── */
 .sec-lbl {
@@ -360,3 +363,32 @@ html, body {
   .nlc-dashboard-due { white-space:normal; }
 }
 @media (max-width: 390px) { .nlc-dashboard-metrics { grid-template-columns:1fr; } .nlc-dashboard-metric { min-height:108px; } }
+
+
+/* NLC auth and workspace design system */
+.nlc-auth-shell { min-height:100vh; display:flex; flex-direction:column; background:var(--navy); }
+.nlc-auth-accent { height:3px; background:linear-gradient(90deg,transparent,var(--gold),var(--gold-2),var(--gold),transparent); }
+.nlc-auth-layout { flex:1; min-height:calc(100vh - 3px); display:grid; grid-template-columns:minmax(360px, .9fr) minmax(420px, 1.1fr); }
+.nlc-auth-brand { display:flex; flex-direction:column; justify-content:center; padding:clamp(32px,6vw,88px); position:relative; overflow:hidden; }
+.nlc-auth-form-panel { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:clamp(24px,5vw,64px); background:#F4F6F9; border-left:1px solid rgba(255,255,255,.08); }
+.nlc-auth-card { width:min(100%,440px); padding:clamp(24px,3vw,40px); }
+.nlc-auth-roles { display:flex; gap:8px; flex-wrap:wrap; }
+.nlc-auth-signup { width:min(100%,440px); margin:18px auto 0; text-align:center; color:#536176; font-size:13px; }
+.nlc-auth-signup button { border:0; background:transparent; color:#80621B; font:600 13px 'DM Sans',sans-serif; cursor:pointer; padding:4px; }
+.nlc-auth-signup button:hover { text-decoration:underline; }
+.nlc-auth-signup button:focus-visible,.nlc-btn-gold:focus-visible,.nlc-input:focus-visible { outline:3px solid rgba(176,139,46,.35); outline-offset:2px; }
+.nlc-dashboard-content > main { background:var(--surface) !important; color:var(--text); }
+.nlc-dashboard-content > main .font-garamond { color:#17243A; }
+@media (max-width: 760px) {
+  .nlc-auth-layout { grid-template-columns:minmax(0,1fr); }
+  .nlc-auth-brand { min-height:260px; padding:34px 28px 28px; }
+  .nlc-auth-brand > div:first-of-type { margin-bottom:24px !important; }
+  .nlc-auth-brand > div:last-child { display:none; }
+  .nlc-auth-brand .font-garamond:first-child { font-size:32px !important; }
+  .nlc-auth-form-panel { padding:28px 18px 40px; border-left:0; border-top:1px solid rgba(255,255,255,.08); }
+}
+@media (max-width: 420px) {
+  .nlc-auth-brand { min-height:220px; padding:26px 22px; }
+  .nlc-auth-form-panel { padding:22px 14px 32px; }
+  .nlc-auth-roles { gap:6px; }
+}
