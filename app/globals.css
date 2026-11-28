@@ -377,8 +377,8 @@ html, body {
 .nlc-auth-signup button { border:0; background:transparent; color:#80621B; font:600 13px 'DM Sans',sans-serif; cursor:pointer; padding:4px; }
 .nlc-auth-signup button:hover { text-decoration:underline; }
 .nlc-auth-signup button:focus-visible,.nlc-btn-gold:focus-visible,.nlc-input:focus-visible { outline:3px solid rgba(176,139,46,.35); outline-offset:2px; }
-.nlc-dashboard-content > main { background:var(--surface) !important; color:var(--text); }
-.nlc-dashboard-content > main .font-garamond { color:#17243A; }
+.nlc-dashboard-content > main:has(.nlc-companies-page) { background:var(--surface) !important; color:var(--text); }
+.nlc-companies-page .font-garamond { color:#17243A; }
 @media (max-width: 760px) {
   .nlc-auth-layout { grid-template-columns:minmax(0,1fr); }
   .nlc-auth-brand { min-height:260px; padding:34px 28px 28px; }
