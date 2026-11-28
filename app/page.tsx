@@ -34,11 +34,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--navy)', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ height: 3, background: 'linear-gradient(90deg, transparent, var(--gold), var(--gold-2), var(--gold), transparent)' }} />
-      <div style={{ flex: 1, display: 'flex', minHeight: 'calc(100vh - 3px)' }}>
+    <main className="nlc-auth-shell">
+      <div className="nlc-auth-accent" aria-hidden="true" />
+      <div className="nlc-auth-layout">
         {/* Left panel */}
-        <div style={{ width: '48%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '64px 72px', position: 'relative', overflow: 'hidden' }}>
+        <section className="nlc-auth-brand">
           <div style={{ position: 'absolute', top: -80, right: -80, width: 320, height: 320, borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,168,76,.06) 0%, transparent 70%)' }} />
           <div style={{ marginBottom: 52 }}>
             <div className="font-garamond" style={{ fontSize: 38, color: 'var(--gold)', lineHeight: 1.1, letterSpacing: '.01em' }}>
@@ -62,10 +62,10 @@ export default function LoginPage() {
           <div style={{ marginTop: 52, fontSize: 9.5, color: 'rgba(255,255,255,.14)', letterSpacing: '.1em', fontFamily: "'JetBrains Mono', monospace" }}>
             CONFIDENTIAL ∙ ENTERPRISE ACCESS ∙ TLS 1.3
           </div>
-        </div>
+        </section>
         {/* Right panel — login form */}
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40, background: 'rgba(255,255,255,.02)', borderLeft: '1px solid rgba(255,255,255,.06)' }}>
-          <div className="nlc-card" style={{ width: 400, padding: 36 }}>
+        <section className="nlc-auth-form-panel">
+          <div className="nlc-card nlc-auth-card">
             <div style={{ marginBottom: 26 }}>
               <div className="font-garamond" style={{ fontSize: 22, color: 'var(--navy)', marginBottom: 6 }}>Secure Login</div>
               <div style={{ fontSize: 12, color: 'var(--text3)' }}>Enter your credentials to continue</div>
@@ -91,19 +91,18 @@ export default function LoginPage() {
               <span style={{ fontSize: 10, color: 'var(--text3)', fontFamily: "'JetBrains Mono', monospace", letterSpacing: '.06em' }}>ACCESS ROLES</span>
               <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
             </div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div className="nlc-auth-roles">
               <span className="badge-pill badge-green">Super Admin</span>
               <span className="badge-pill badge-yellow">Legal Staff</span>
               <span className="badge-pill badge-neutral">Client View</span>
             </div>
           </div>
-          <div style={{textAlign:'center',marginTop:16}}>
-            <button onClick={()=>router.push('/signup')} style={{background:'transparent',border:'none',color:'var(--text3)',fontSize:12,cursor:'pointer'}}>
-              Don&apos;t have an account? Sign up
-            </button>
-          </div>
-        </div>
+          <p className="nlc-auth-signup">
+            Don&apos;t have an account?{' '}
+            <button type="button" onClick={() => router.push('/signup')}>Sign up</button>
+          </p>
+        </section>
       </div>
-    </div>
+    </main>
   )
 }
