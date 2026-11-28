@@ -37,68 +37,47 @@ export default function LoginPage() {
     <main className="nlc-auth-shell">
       <div className="nlc-auth-accent" aria-hidden="true" />
       <div className="nlc-auth-layout">
-        {/* Left panel */}
         <section className="nlc-auth-brand">
-          <div style={{ position: 'absolute', top: -80, right: -80, width: 320, height: 320, borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,168,76,.06) 0%, transparent 70%)' }} />
-          <div style={{ marginBottom: 52 }}>
-            <div className="font-garamond" style={{ fontSize: 38, color: 'var(--gold)', lineHeight: 1.1, letterSpacing: '.01em' }}>
-              Neum Lex<br />Counsel
-            </div>
-            <div style={{ width: 44, height: 2, background: 'linear-gradient(90deg, var(--gold), var(--gold-2))', margin: '18px 0', borderRadius: 2 }} />
-            <div style={{ color: 'rgba(255,255,255,.35)', fontSize: 11, letterSpacing: '.16em', fontFamily: "'JetBrains Mono', monospace", textTransform: 'uppercase' }}>
-              RJSC Compliance Intelligence
-            </div>
+          <div className="nlc-auth-brand-glow" aria-hidden="true" />
+          <div className="nlc-auth-brand-identity">
+            <div className="nlc-auth-wordmark">Neum Lex<br />Counsel</div>
+            <div className="nlc-auth-brand-rule" />
+            <div className="nlc-auth-brand-caption">RJSC Compliance Intelligence</div>
           </div>
-          <div style={{ borderLeft: '2px solid rgba(201,168,76,.25)', paddingLeft: 22 }}>
-            <div className="font-garamond" style={{ color: 'rgba(255,255,255,.85)', fontSize: 19, marginBottom: 20, fontStyle: 'italic', lineHeight: 1.5 }}>
-              &quot;Corporate Governance.<br />Structured. Defensible.&quot;
-            </div>
-            {['Legal Rule Engine', 'Compliance Scoring', 'Default Rescue System', 'Revenue Intelligence'].map(f => (
-              <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10, fontSize: 12, color: 'rgba(255,255,255,.38)' }}>
-                <span style={{ color: 'var(--gold)', fontSize: 9 }}>◆</span>{f}
-              </div>
+          <div className="nlc-auth-brand-message">
+            <div className="nlc-auth-tagline">&quot;Corporate Governance.<br />Structured. Defensible.&quot;</div>
+            {['Legal Rule Engine', 'Compliance Scoring', 'Default Rescue System', 'Revenue Intelligence'].map(feature => (
+              <div key={feature} className="nlc-auth-feature"><span aria-hidden="true">◆</span>{feature}</div>
             ))}
           </div>
-          <div style={{ marginTop: 52, fontSize: 9.5, color: 'rgba(255,255,255,.14)', letterSpacing: '.1em', fontFamily: "'JetBrains Mono', monospace" }}>
-            CONFIDENTIAL ∙ ENTERPRISE ACCESS ∙ TLS 1.3
-          </div>
+          <div className="nlc-auth-confidential">CONFIDENTIAL · ENTERPRISE ACCESS · TLS 1.3</div>
         </section>
-        {/* Right panel — login form */}
-        <section className="nlc-auth-form-panel">
-          <div className="nlc-card nlc-auth-card">
-            <div style={{ marginBottom: 26 }}>
-              <div className="font-garamond" style={{ fontSize: 22, color: 'var(--navy)', marginBottom: 6 }}>Secure Login</div>
-              <div style={{ fontSize: 12, color: 'var(--text3)' }}>Enter your credentials to continue</div>
+        <section className="nlc-auth-form-panel" aria-label="Sign in">
+          <form className="nlc-card nlc-auth-card" onSubmit={event => { event.preventDefault(); void handleLogin() }}>
+            <div className="nlc-auth-card-heading">
+              <h1 className="nlc-auth-card-title">Sign in</h1>
+              <p>Enter your credentials to continue.</p>
             </div>
-            <div style={{ marginBottom: 14 }}>
-              <label className="f-label">Email Address</label>
-              <input className="nlc-input" type="email" placeholder="admin@neumlexcounsel.com" value={email} onChange={e => setEmail(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleLogin()} />
+            <div className="nlc-auth-field">
+              <label className="f-label" htmlFor="nlc-login-email">Email address</label>
+              <input id="nlc-login-email" className="nlc-input" type="email" autoComplete="username" placeholder="you@company.com" value={email} onChange={event => setEmail(event.target.value)} />
             </div>
-            <div style={{ marginBottom: 24 }}>
-              <label className="f-label">Password</label>
-              <input className="nlc-input" type="password" placeholder="••••••••••" value={password} onChange={e => setPassword(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleLogin()} />
+            <div className="nlc-auth-field nlc-auth-field-last">
+              <label className="f-label" htmlFor="nlc-login-password">Password</label>
+              <input id="nlc-login-password" className="nlc-input" type="password" autoComplete="current-password" placeholder="Enter your password" value={password} onChange={event => setPassword(event.target.value)} />
             </div>
-            {error && (
-              <div style={{ background: 'var(--red-bg)', border: '1px solid rgba(160,48,48,.3)', color: '#e07070', padding: '10px 14px', fontSize: 12, marginBottom: 16, borderRadius: 7 }}>
-                {error}
-              </div>
-            )}
-            <button className="nlc-btn-gold" onClick={handleLogin} disabled={loading} style={{ opacity: loading ? .6 : 1 }}>
-              {loading ? 'Signing In…' : 'Sign In →'}
+            {error && <div role="alert" className="nlc-auth-error">{error}</div>}
+            <button type="submit" className="nlc-btn-gold nlc-auth-submit" disabled={loading} aria-busy={loading}>
+              {loading ? 'Signing in…' : 'Sign in'}
             </button>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '20px 0' }}>
-              <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
-              <span style={{ fontSize: 10, color: 'var(--text3)', fontFamily: "'JetBrains Mono', monospace", letterSpacing: '.06em' }}>ACCESS ROLES</span>
-              <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
-            </div>
-            <div className="nlc-auth-roles">
+            <div className="nlc-auth-role-divider"><span>ACCESS ROLES</span></div>
+            <div className="nlc-auth-roles" aria-label="Available access roles">
               <span className="badge-pill badge-green">Super Admin</span>
               <span className="badge-pill badge-yellow">Legal Staff</span>
               <span className="badge-pill badge-neutral">Client View</span>
             </div>
-          </div>
-          <p className="nlc-auth-signup">
-            Don&apos;t have an account?{' '}
+          </form>
+          <p className="nlc-auth-signup">Don&apos;t have an account?{' '}
             <button type="button" onClick={() => router.push('/signup')}>Sign up</button>
           </p>
         </section>
