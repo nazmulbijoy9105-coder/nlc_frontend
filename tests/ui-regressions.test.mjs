@@ -32,7 +32,7 @@ test("login and signup remain stacked and signup remains below the login card on
   const login = read("app/page.tsx");
   assert.match(styles, /\.nlc-auth-layout\s*\{[^}]*display:\s*grid/);
   assert.match(styles, /@media \(max-width: 760px\)\s*\{[\s\S]*?\.nlc-auth-layout\s*\{\s*grid-template-columns:minmax\(0,1fr\)/);
-  assert.match(login, /<section className="nlc-auth-form-panel">[\s\S]*?<form className="nlc-card nlc-auth-card">[\s\S]*?<\/form>\s*<p className="nlc-auth-signup">/);
+  assert.match(login, /<section className="nlc-auth-form-panel"[^>]*>[\s\S]*?<form className="nlc-card nlc-auth-card">[\s\S]*?<\/form>\s*<p className="nlc-auth-signup">/);
   assert.match(styles, /\.nlc-auth-signup\s*\{[^}]*text-align:center/);
   assert.match(styles, /\.nlc-auth-signup\s*button/);
 });
