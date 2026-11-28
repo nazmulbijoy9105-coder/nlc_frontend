@@ -28,7 +28,7 @@ export default function CompaniesPage() {
 
   return <div style={{padding:24}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:20,flexWrap:"wrap"}}>
-      <div className="font-garamond" style={{fontSize:22,color:"var(--nlc-white)"}}>Companies</div>
+      <div className="font-garamond" style={{fontSize:26,color:"#17243A",fontWeight:600}}>Companies</div>
       {canCreate&&<button type="button" className="nlc-btn-gold" style={{width:"auto",padding:"8px 20px"}} onClick={()=>router.push("/dashboard/companies/new")}>+ New Company</button>}
     </div>
     {error&&<div role="alert" className="nlc-card" style={{marginBottom:16}}>
