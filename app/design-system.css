@@ -159,3 +159,56 @@
   .nlc-companies-error { align-items:flex-start; flex-direction:column; }
   .nlc-companies-table-heading { padding:14px; }
 }
+
+.nlc-auth-brand-glow { position:absolute; top:-80px; right:-80px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%); pointer-events:none; }
+.nlc-auth-brand-identity { position:relative; margin-bottom:52px; }
+.nlc-auth-wordmark { color:var(--nlc-color-gold-500); font:600 40px/1.08 'EB Garamond',Georgia,serif; letter-spacing:.01em; }
+.nlc-auth-brand-rule { width:44px; height:2px; margin:18px 0; border-radius:2px; background:linear-gradient(90deg,var(--nlc-color-gold-500),var(--nlc-color-gold-300)); }
+.nlc-auth-brand-caption { color:#AEB9C8; font:500 10px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
+.nlc-auth-brand-message { position:relative; padding-left:22px; border-left:2px solid rgba(201,168,76,.32); }
+.nlc-auth-tagline { margin-bottom:20px; color:#F0F2F5; font:italic 21px/1.45 'EB Garamond',Georgia,serif; }
+.nlc-auth-feature { display:flex; align-items:center; gap:10px; margin-bottom:11px; color:#C0CAD7; font-size:13px; }
+.nlc-auth-feature span { color:var(--nlc-color-gold-300); font-size:9px; }
+.nlc-auth-confidential { margin-top:52px; color:#8996A8; font:500 9px 'JetBrains Mono',monospace; letter-spacing:.1em; }
+.nlc-auth-card-heading { margin-bottom:26px; }
+.nlc-auth-card-title { margin:0 0 5px; color:var(--nlc-color-text); font:600 25px 'EB Garamond',Georgia,serif; }
+.nlc-auth-card-heading p { color:var(--nlc-color-text-muted); font-size:12px; }
+.nlc-auth-field { margin-bottom:15px; }
+.nlc-auth-field-last { margin-bottom:23px; }
+.nlc-auth-field .f-label { color:var(--nlc-color-text-muted); font:600 11px 'DM Sans',sans-serif; letter-spacing:.02em; text-transform:none; }
+.nlc-auth-field .nlc-input { width:100%; padding:11px 13px; }
+.nlc-auth-error { margin-bottom:15px; padding:10px 13px; border:1px solid #EBC5C5; border-radius:7px; background:var(--nlc-color-danger-bg); color:var(--nlc-color-danger); font-size:12px; line-height:1.5; }
+.nlc-auth-submit { min-height:44px; font-size:13px; }
+.nlc-auth-role-divider { display:flex; align-items:center; gap:10px; margin:21px 0 15px; color:var(--nlc-color-text-muted); font:600 9px 'JetBrains Mono',monospace; letter-spacing:.08em; }
+.nlc-auth-role-divider::before,.nlc-auth-role-divider::after { content:""; height:1px; flex:1; background:var(--nlc-color-border); }
+.nlc-signup-shell { min-height:100vh; display:grid; place-items:center; padding:24px 16px; background:var(--nlc-color-navy-950); }
+.nlc-signup-card { width:min(100%,440px); padding:clamp(24px,4vw,38px); }
+.nlc-signup-heading { text-align:center; margin-bottom:26px; }
+.nlc-signup-notice { margin:0 0 19px; color:var(--nlc-color-text-muted); font-size:11px; line-height:1.6; }
+.nlc-signup-back { margin-top:15px; text-align:center; }
+.nlc-signup-back button { border:0; background:transparent; color:var(--nlc-color-text-muted); font:500 12px 'DM Sans',sans-serif; cursor:pointer; }
+.nlc-signup-back button:hover { color:var(--nlc-color-gold-700); text-decoration:underline; }
+.nlc-signup-back button:focus-visible,.nlc-auth-signup button:focus-visible { outline:2px solid var(--nlc-color-gold-600); outline-offset:3px; border-radius:3px; }
+.nlc-dashboard-content > .nlc-workspace > .nlc-compliance-dashboard { color:var(--nlc-color-text); }
+.nlc-compliance-dashboard .nlc-dashboard-heading h1,
+.nlc-compliance-dashboard .nlc-dashboard-panel-heading h2 { color:var(--nlc-color-text); }
+.nlc-compliance-dashboard .nlc-dashboard-heading p,
+.nlc-compliance-dashboard .nlc-dashboard-metric-label { color:var(--nlc-color-text-muted); }
+.nlc-compliance-dashboard .nlc-dashboard-metric,
+.nlc-compliance-dashboard .nlc-dashboard-panel { border-color:var(--nlc-color-border); box-shadow:var(--nlc-shadow-card); }
+.nlc-compliance-dashboard .nlc-dashboard-empty { border-color:var(--nlc-color-border); background:var(--nlc-color-surface-muted); color:var(--nlc-color-text-muted); }
+.nlc-compliance-dashboard .nlc-dashboard-metric-foot,
+.nlc-compliance-dashboard .nlc-dashboard-panel-heading p,
+.nlc-compliance-dashboard .nlc-dashboard-panel-note { color:var(--nlc-color-text-subtle); }
+@media (max-width:760px) {
+  .nlc-auth-brand-identity { margin-bottom:24px; }
+  .nlc-auth-wordmark { font-size:34px; }
+  .nlc-auth-confidential { display:none; }
+  .nlc-auth-brand-message { display:none; }
+  .nlc-auth-brand { min-height:230px; }
+}
+@media (max-width:420px) {
+  .nlc-auth-brand { min-height:205px; padding:25px 20px; }
+  .nlc-auth-form-panel { padding:20px 14px 30px; }
+  .nlc-auth-card { padding:23px 19px; }
+}
