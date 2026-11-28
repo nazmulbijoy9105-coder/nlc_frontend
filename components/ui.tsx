@@ -1,56 +1,65 @@
+import type { ButtonHTMLAttributes, ReactNode, TableHTMLAttributes, InputHTMLAttributes } from 'react'
+
 export type Band = 'GREEN' | 'YELLOW' | 'RED' | 'BLACK'
+type Tone = 'primary' | 'secondary' | 'danger' | 'ghost'
+
+export function Button({ children, tone = 'secondary', className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: Tone }) {
+  return <button {...props} className={`nlc-button nlc-button-${tone} ${className}`.trim()}>{children}</button>
+}
+
+export function Card({ children, className = '', ...props }: { children: ReactNode; className?: string; [key: string]: unknown }) {
+  return <section {...props} className={`nlc-card ${className}`.trim()}>{children}</section>
+}
+
+export function DataTable({ children, className = '', ...props }: TableHTMLAttributes<HTMLTableElement>) {
+  return <table {...props} className={`nlc-table ${className}`.trim()}>{children}</table>
+}
+
+export function FormInput({ className = '', ...props }: InputHTMLAttributes<HTMLInputElement>) {
+  return <input {...props} className={`nlc-input ${className}`.trim()} />
+}
+
+export function StatusBadge({ status, children }: { status: string; children?: ReactNode }) {
+  const normalized = status.toUpperCase().replace(/[\s-]+/g, '_')
+  const tone = ['GREEN', 'FILED', 'APPROVED', 'ACTIVE', 'COMPLETED'].includes(normalized) ? 'green'
+    : ['YELLOW', 'PENDING', 'PENDING_REVIEW', 'IN_PROGRESS', 'DRAFT'].includes(normalized) ? 'yellow'
+    : ['RED', 'OVERDUE', 'FAILED', 'REJECTED'].includes(normalized) ? 'red'
+    : normalized === 'BLACK' ? 'black' : 'neutral'
+  return <span className={`badge badge-${tone}`}>{children ?? status.replace(/_/g, ' ')}</span>
+}
 
 export function BandBadge({ band }: { band: string }) {
   const map: Record<string, string> = {
-    GREEN: 'badge-green', YELLOW: 'badge-yellow',
-    RED: 'badge-red', BLACK: 'badge-black',
-    Filed: 'badge-green', FILED: 'badge-green',
-    Pending: 'badge-yellow', PENDING: 'badge-yellow',
-    Overdue: 'badge-red', OVERDUE: 'badge-red',
-    'In Progress': 'badge-yellow', IN_PROGRESS: 'badge-yellow',
-    DRAFT: 'badge-neutral', Draft: 'badge-neutral',
-    APPROVED: 'badge-green', Approved: 'badge-green',
+    GREEN: 'badge-green', YELLOW: 'badge-yellow', RED: 'badge-red', BLACK: 'badge-black',
+    Filed: 'badge-green', FILED: 'badge-green', Pending: 'badge-yellow', PENDING: 'badge-yellow',
+    Overdue: 'badge-red', OVERDUE: 'badge-red', 'In Progress': 'badge-yellow', IN_PROGRESS: 'badge-yellow',
+    DRAFT: 'badge-neutral', Draft: 'badge-neutral', APPROVED: 'badge-green', Approved: 'badge-green',
     'Pending Review': 'badge-yellow', PENDING_REVIEW: 'badge-yellow',
+    NOT_EVALUATED: 'badge-neutral',
   }
-  return (
-    <span className={`badge-pill ${map[band] || 'badge-neutral'}`}
-      style={{ padding: '4px 10px', fontSize: 10, fontWeight: 600, letterSpacing: '.8px', textTransform: 'uppercase' }}>
-      {band === 'GREEN' ? 'NO VIOLATIONS DETECTED' : band.replace(/_/g, ' ')}
-    </span>
-  )
+  return <span className={`badge-pill ${map[band] || 'badge-neutral'}`}>{band === 'GREEN' ? 'NO VIOLATIONS DETECTED' : band.replace(/_/g, ' ')}</span>
 }
 
 export function ScoreBar({ score, band }: { score: number | null; band: string }) {
-  const fill = band === 'GREEN' ? 'var(--green)' : band === 'YELLOW' ? '#b8860b' : band === 'NOT_EVALUATED' ? '#6b7280' : '#a03030'
-  const text = band === 'GREEN' ? '#5dd4a0' : band === 'YELLOW' ? '#e0b84a' : band === 'NOT_EVALUATED' ? '#9ca3af' : '#e07070'
+  const fill = band === 'GREEN' ? 'var(--nlc-color-success)' : band === 'YELLOW' ? 'var(--nlc-color-warning)' : band === 'NOT_EVALUATED' ? '#8793A2' : 'var(--nlc-color-danger)'
+  const text = band === 'GREEN' ? 'var(--nlc-color-success)' : band === 'YELLOW' ? 'var(--nlc-color-warning)' : band === 'NOT_EVALUATED' ? 'var(--nlc-color-text-muted)' : 'var(--nlc-color-danger)'
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-      <div style={{ flex: 1, height: 4, background: 'var(--navy-border)' }}>
-        <div style={{ height: 4, background: fill, width: `${score ?? 0}%` }} />
-      </div>
-      <div style={{ fontSize: 12, fontWeight: 600, minWidth: 28, textAlign: 'right', color: text }}>{score ?? '—'}</div>
+    <div className="nlc-score-bar">
+      <div className="nlc-score-track"><div className="nlc-score-fill" style={{ width: `${score ?? 0}%`, background: fill }} /></div>
+      <div className="nlc-score-value" style={{ color: text }}>{score ?? '—'}</div>
     </div>
   )
 }
 
-export function ActionBtn({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
-  return (
-    <button onClick={onClick} style={{
-      padding: '4px 10px', fontSize: 10, fontWeight: 500,
-      background: 'transparent', border: '1px solid var(--navy-border)',
-      color: 'var(--white-2)', cursor: 'pointer', transition: 'all .15s'
-    }}
-      onMouseEnter={e => { (e.target as HTMLButtonElement).style.borderColor = 'var(--gold-line)'; (e.target as HTMLButtonElement).style.color = 'var(--gold)' }}
-      onMouseLeave={e => { (e.target as HTMLButtonElement).style.borderColor = 'var(--navy-border)'; (e.target as HTMLButtonElement).style.color = 'var(--white-2)' }}
-    >{children}</button>
-  )
+export function ActionBtn({ children, onClick }: { children: ReactNode; onClick?: () => void }) {
+  return <Button type="button" tone="ghost" onClick={onClick}>{children}</Button>
 }
 
-export function SectionHeader({ title, children }: { title: string; children?: React.ReactNode }) {
+export function SectionHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', marginBottom: 16, gap: 16 }}>
-      <div className="font-garamond" style={{ fontSize: 17, fontWeight: 600, whiteSpace: 'nowrap' }}>{title}</div>
-      <div style={{ flex: 1, height: 1, background: 'var(--navy-border)' }} />
+    <div className="nlc-section-header">
+      <div className="font-garamond">{title}</div>
+      <div className="nlc-section-rule" />
       {children}
     </div>
   )
