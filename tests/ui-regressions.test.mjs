@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const read = (path) => readFileSync(new URL(\`../\${path}\`, import.meta.url), "utf8");
 
 test("dashboard navigation uses Lucide icons and accessible mobile controls", () => {
   const layout = read("app/dashboard/layout.tsx");
@@ -21,7 +21,7 @@ test("canonical palette and responsive workspace tokens are loaded", () => {
   const tokens = read("app/design-system.css");
   assert.match(root, /design-system\.css/);
   for (const token of ["--nlc-color-navy-950", "--nlc-color-gold-500", "--nlc-color-canvas", "--nlc-color-text", "--nlc-color-danger-bg"]) {
-    assert.ok(tokens.includes(token), `missing design token ${token}`);
+    assert.ok(tokens.includes(token), \`missing design token \${token}\`);
   }
   assert.match(tokens, /@media \(max-width:767px\)/);
   assert.match(tokens, /@media \(prefers-reduced-motion:reduce\)/);
@@ -32,7 +32,7 @@ test("login and signup remain stacked and signup remains below the login card on
   const login = read("app/page.tsx");
   assert.match(styles, /\.nlc-auth-layout\s*\{[^}]*display:\s*grid/);
   assert.match(styles, /@media \(max-width: 760px\)\s*\{[\s\S]*?\.nlc-auth-layout\s*\{\s*grid-template-columns:minmax\(0,1fr\)/);
-  assert.match(login, /<section className="nlc-auth-form-panel">[\\s\\S]*?<form className="nlc-card nlc-auth-card">[\\s\\S]*?<\\/form>\\s*<p className="nlc-auth-signup">/);
+  assert.match(login, /<section className="nlc-auth-form-panel">[\s\S]*?<form className="nlc-card nlc-auth-card">[\s\S]*?<\/form>\s*<p className="nlc-auth-signup">/);
   assert.match(styles, /\.nlc-auth-signup\s*\{[^}]*text-align:center/);
   assert.match(styles, /\.nlc-auth-signup\s*button/);
 });
