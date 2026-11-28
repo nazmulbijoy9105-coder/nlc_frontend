@@ -126,3 +126,17 @@
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
 }
+
+.nlc-button-primary { background:var(--nlc-color-navy-900); color:#fff; }
+.nlc-button-primary:hover { background:var(--nlc-color-navy-700); }
+.nlc-button-secondary { border-color:var(--nlc-color-border-strong); background:#fff; color:var(--nlc-color-text); }
+.nlc-button-danger { background:var(--nlc-color-danger); color:#fff; }
+.nlc-button-ghost { border-color:var(--nlc-color-border); background:transparent; color:var(--nlc-color-text-muted); }
+.nlc-button:disabled { opacity:.55; cursor:not-allowed; }
+.nlc-score-bar { display:flex; align-items:center; gap:10px; }
+.nlc-score-track { height:5px; flex:1; overflow:hidden; border-radius:999px; background:var(--nlc-color-border); }
+.nlc-score-fill { height:100%; border-radius:inherit; }
+.nlc-score-value { min-width:30px; text-align:right; font-size:12px; font-weight:700; }
+.nlc-section-header { display:flex; align-items:center; gap:16px; margin-bottom:16px; color:var(--nlc-color-text); }
+.nlc-section-header > .font-garamond { font-size:18px; font-weight:600; white-space:nowrap; }
+.nlc-section-rule { height:1px; flex:1; background:var(--nlc-color-border); }
