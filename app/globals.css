@@ -220,7 +220,7 @@ html, body {
 .f-label {
   display: block; font-size: 10px; font-weight: 600;
   letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 8px;
+  color: var(--text2); margin-bottom: 8px;
   font-family: 'JetBrains Mono', monospace;
 }
 
