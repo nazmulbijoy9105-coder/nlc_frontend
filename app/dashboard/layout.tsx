@@ -107,13 +107,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const isClient = user.role?.includes('CLIENT')
   const nav = isClient ? clientNav : adminNav.map(group => ({
     ...group,
-    items: group.items.filter(item =>
-      (item.href !== '/dashboard/rules' || user.role === 'SUPER_ADMIN') &&
-      (item.href !== '/dashboard/admin/portfolio-compliance' || user.role === 'SUPER_ADMIN') &&
-      (item.href !== '/dashboard/admin/legal-provenance' || user.role === 'SUPER_ADMIN') &&
-      (item.href !== '/dashboard/admin' || ['ADMIN_STAFF', 'SUPER_ADMIN'].includes(user.role)) &&
-      (item.href !== '/dashboard/commercial' || ['ADMIN_STAFF', 'SUPER_ADMIN'].includes(user.role)) &&
-      (item.href !== '/dashboard/finance' || ['ADMIN_STAFF', 'SUPER_ADMIN'].includes(user.role))
+    items: group.items.filter(i =>
+      (i.href !== '/dashboard/rules' || user.role === 'SUPER_ADMIN') &&
+      (i.href !== '/dashboard/admin/portfolio-compliance' || user.role === 'SUPER_ADMIN') &&
+      (i.href !== '/dashboard/admin/legal-provenance' || user.role === 'SUPER_ADMIN') &&
+      (i.href !== '/dashboard/admin' || ['ADMIN_STAFF', 'SUPER_ADMIN'].includes(user.role)) &&
+      (i.href !== '/dashboard/commercial' || ['ADMIN_STAFF', 'SUPER_ADMIN'].includes(user.role)) &&
+      (i.href !== '/dashboard/finance' || ['ADMIN_STAFF', 'SUPER_ADMIN'].includes(user.role))
     ),
   })).filter(group => group.items.length > 0)
 
