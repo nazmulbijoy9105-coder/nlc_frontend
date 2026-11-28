@@ -2,9 +2,9 @@
 import { useState, useEffect } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import {
-  LayoutDashboard, Building2, Files, Flag, ChartNoAxesCombined, Wallet,
+  LayoutDashboard, Building2, Files, Flag, BarChart3, Wallet,
   FolderOpen, Settings, ClipboardList, Scale, BookOpen, UserRound, LogOut,
-  Menu, X, type LucideIcon,
+  Menu, type LucideIcon,
 } from 'lucide-react'
 import { isAuthenticated, clearAuth, setUser as storeUser } from '@/lib/auth'
 import { authApi } from '@/lib/api'
@@ -20,7 +20,7 @@ const adminNav: NavGroup[] = [
     { label: 'Rescue Cases', icon: Flag, href: '/dashboard/rescue' },
   ]},
   { section: 'Intelligence', items: [
-    { label: 'Revenue Intel', icon: ChartNoAxesCombined, href: '/dashboard/commercial' },
+    { label: 'Revenue Intel', icon: BarChart3, href: '/dashboard/commercial' },
     { label: 'Billing & Collections', icon: Wallet, href: '/dashboard/finance' },
     { label: 'Documents', icon: FolderOpen, href: '/dashboard/documents' },
   ]},
@@ -140,7 +140,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="nlc-brand-name">Neum Lex<span>COUNSEL</span></div>
           <div className="nlc-brand-caption">{isClient ? 'Client Portal' : 'RJSC Intelligence'}</div>
         </div>
-        <nav className="nlc-sidebar-nav" aria-label="Primary navigation">
+        <nav id="nlc-primary-navigation" className="nlc-sidebar-nav" aria-label="Primary navigation">
           {nav.map(group => (
             <div key={group.section} className="nlc-nav-group">
               <div className="nlc-nav-section">{group.section}</div>
