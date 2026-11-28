@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode, TableHTMLAttributes, InputHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes, ReactNode, TableHTMLAttributes, InputHTMLAttributes, HTMLAttributes } from 'react'
 
 export type Band = 'GREEN' | 'YELLOW' | 'RED' | 'BLACK'
 type Tone = 'primary' | 'secondary' | 'danger' | 'ghost'
@@ -7,7 +7,7 @@ export function Button({ children, tone = 'secondary', className = '', ...props 
   return <button {...props} className={`nlc-button nlc-button-${tone} ${className}`.trim()}>{children}</button>
 }
 
-export function Card({ children, className = '', ...props }: { children: ReactNode; className?: string; [key: string]: unknown }) {
+export function Card({ children, className = '', ...props }: HTMLAttributes<HTMLElement> & { children: ReactNode }) {
   return <section {...props} className={`nlc-card ${className}`.trim()}>{children}</section>
 }
 
