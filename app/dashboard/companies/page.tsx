@@ -26,7 +26,7 @@ export default function CompaniesPage() {
 
   const bandColor=(band:string)=>band==="GREEN"?"#1a7a52":band==="YELLOW"?"#D97706":band==="RED"?"#B91C1C":band==="BLACK"?"#A855F7":"#6B7280";
 
-  return <div style={{padding:24}}>
+  return <div className="nlc-companies-page" style={{padding:24}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:20,flexWrap:"wrap"}}>
       <div className="font-garamond" style={{fontSize:26,color:"#17243A",fontWeight:600}}>Companies</div>
       {canCreate&&<button type="button" className="nlc-btn-gold" style={{width:"auto",padding:"8px 20px"}} onClick={()=>router.push("/dashboard/companies/new")}>+ New Company</button>}
