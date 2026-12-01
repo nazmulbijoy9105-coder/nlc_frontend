@@ -153,7 +153,7 @@ export default function PortfolioCompliancePage() {
       <section style={{background:"var(--nlc-color-navy-900)",border:"1px solid var(--nlc-color-navy-700)",borderRadius:12,padding:20,marginBottom:20}}>
         <h2 style={{fontSize:17,fontWeight:650,marginBottom:8}}>Evaluation workflow</h2>
         <p style={{fontSize:12,color:"var(--nlc-color-text-subtle)",lineHeight:1.6}}>The backend processes active company records independently. A PDF is eligible only when the latest run is COMPLETED, has a score hash and current engine/spec versions, and its score reconciles with the company state.</p>
-        <button type="button" disabled={loading} onClick={() => void runPortfolio()} style={{marginTop:14,padding:"11px 18px",borderRadius:8,background:loading?"#46566b":"var(--nlc-color-gold-500)",color:"var(--nlc-color-navy-950)",fontWeight:700,border:0,cursor:loading?"wait":"pointer"}}>
+        <button type="button" disabled={loading} onClick={() => void runPortfolio()} style={{marginTop:14,padding:"11px 18px",borderRadius:8,background:loading?"var(--nlc-color-text-muted)":"var(--nlc-color-gold-500)",color:"var(--nlc-color-navy-950)",fontWeight:700,border:0,cursor:loading?"wait":"pointer"}}>
           {loading ? "Processing portfolio…" : "Reactivate selected & evaluate all active companies"}
         </button>
         {loading && <div role="status" style={{marginTop:14,color:"var(--nlc-color-gold-300)",fontSize:13}}>{stage === "reactivating" ? "Writing audited reactivation events…" : `Evaluating companies and validating authoritative runs… ${progress.done}/${progress.total}`} This operation is in progress; keep this page open.
