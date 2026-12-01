@@ -86,7 +86,7 @@ html, body {
   outline: none;
   transition: border 0.2s, box-shadow 0.2s;
 }
-.nlc-input:focus { border-color: #B08B2E; box-shadow: 0 0 0 3px rgba(200,168,75,.16); }
+.nlc-input:focus { border-color: var(--nlc-color-gold-600); box-shadow: 0 0 0 3px rgba(200,168,75,.16); }
 .nlc-input::placeholder { color: var(--nlc-color-text-muted); }
 
 /* ── BUTTONS (existing + premium) ── */
@@ -180,7 +180,7 @@ html, body {
 .badge-black, .badge-pill.badge-black { background: var(--nlc-color-black); color: var(--nlc-color-surface); }
 .badge-neutral, .badge-pill.badge-neutral { background: var(--nlc-color-neutral-bg); color: var(--nlc-color-neutral); }
 .badge-not_evaluated, .badge-pill.badge-not_evaluated { background: var(--nlc-color-neutral-bg); color: var(--nlc-color-neutral); }
-.badge-red, .badge-pill.badge-red { background: var(--nlc-color-danger-bg); color: #A52A2A; }
+.badge-red, .badge-pill.badge-red { background: var(--nlc-color-danger-bg); color: var(--nlc-color-danger); }
 
 /* ── SECTION LABELS ── */
 .sec-lbl {
@@ -297,9 +297,9 @@ html, body {
 .nlc-dashboard-heading h1 { color:var(--nlc-color-text); font:600 clamp(25px,3vw,32px) 'EB Garamond',Georgia,serif; line-height:1.1; }
 .nlc-dashboard-heading p { color:var(--nlc-color-text-muted); font-size:12px; margin-top:7px; }
 .nlc-dashboard-primary { display:inline-flex; align-items:center; gap:12px; border:1px solid var(--nlc-color-border); border-radius:7px; background:var(--nlc-color-surface); color:var(--nlc-color-text); padding:10px 14px; font:600 11px 'DM Sans',sans-serif; cursor:pointer; }
-.nlc-dashboard-primary:hover,.nlc-dashboard-text-button:hover { border-color:var(--nlc-color-gold-500); color:#8A6A16; }
-.nlc-dashboard-notice,.nlc-dashboard-error { border:1px solid #E5D7A8; background:var(--nlc-color-warning-bg); color:#725A1C; border-radius:9px; padding:12px 15px; margin-bottom:15px; font-size:12px; line-height:1.55; }
-.nlc-dashboard-error { display:flex; align-items:center; justify-content:space-between; gap:12px; border-color:var(--nlc-color-danger-border); background:#FFF5F5; color:var(--nlc-color-danger-strong); }
+.nlc-dashboard-primary:hover,.nlc-dashboard-text-button:hover { border-color:var(--nlc-color-gold-500); color:var(--nlc-color-gold-700); }
+.nlc-dashboard-notice,.nlc-dashboard-error { border:1px solid var(--nlc-color-warning-border); background:var(--nlc-color-warning-bg); color:var(--nlc-color-warning-strong); border-radius:9px; padding:12px 15px; margin-bottom:15px; font-size:12px; line-height:1.55; }
+.nlc-dashboard-error { display:flex; align-items:center; justify-content:space-between; gap:12px; border-color:var(--nlc-color-danger-border); background:var(--nlc-color-danger-bg); color:var(--nlc-color-danger-strong); }
 .nlc-dashboard-error button { border:1px solid var(--nlc-color-danger-border); background:white; color:var(--nlc-color-danger-strong); border-radius:6px; padding:6px 10px; cursor:pointer; }
 .nlc-dashboard-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; margin-bottom:15px; }
 .nlc-dashboard-metric,.nlc-dashboard-panel { background:var(--nlc-color-surface); border:1px solid var(--nlc-color-border); border-radius:12px; box-shadow:0 2px 9px rgba(23,36,58,.035); }
@@ -315,7 +315,7 @@ html, body {
 .nlc-dashboard-panel-heading { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:18px; }
 .nlc-dashboard-panel-heading h2 { color:var(--nlc-color-text); font-size:14px; font-weight:700; letter-spacing:-.01em; }
 .nlc-dashboard-panel-heading p { color:var(--nlc-color-text-subtle); font-size:10px; margin-top:4px; }
-.nlc-dashboard-panel-icon { color:#B9A36C; font-size:20px; }
+.nlc-dashboard-panel-icon { color:var(--nlc-color-gold-600); font-size:20px; }
 .nlc-dashboard-health-content,.nlc-dashboard-risk-content { display:flex; align-items:center; justify-content:space-around; gap:18px; min-height:145px; }
 .nlc-dashboard-score-ring,.nlc-dashboard-donut { width:128px; height:128px; border-radius:50%; display:grid; place-items:center; flex:0 0 auto; }
 .nlc-dashboard-score-ring > div,.nlc-dashboard-donut > div { width:94px; height:94px; border-radius:50%; background:var(--nlc-color-surface); display:flex; flex-direction:column; align-items:center; justify-content:center; }
@@ -333,7 +333,7 @@ html, body {
 .nlc-dashboard-text-button { border:1px solid var(--nlc-color-border); border-radius:6px; background:var(--nlc-color-surface); color:var(--nlc-color-text-muted); padding:7px 10px; font-size:10px; font-weight:600; white-space:nowrap; cursor:pointer; }
 .nlc-dashboard-action-row { width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 2px; border:0; border-bottom:1px solid var(--nlc-color-border); background:transparent; text-align:left; cursor:pointer; }
 .nlc-dashboard-action-row:last-child { border-bottom:0; padding-bottom:2px; }
-.nlc-dashboard-action-row:hover .nlc-dashboard-action-copy strong { color:#8A6A16; }
+.nlc-dashboard-action-row:hover .nlc-dashboard-action-copy strong { color:var(--nlc-color-gold-700); }
 .nlc-dashboard-action-copy { min-width:0; display:flex; flex-direction:column; gap:4px; }
 .nlc-dashboard-action-copy strong { color:var(--nlc-color-text); font-size:12px; font-weight:600; }
 .nlc-dashboard-action-copy small { color:var(--nlc-color-text-subtle); font-size:10px; }
@@ -374,7 +374,7 @@ html, body {
 .nlc-auth-card { width:min(100%,440px); padding:clamp(24px,3vw,40px); }
 .nlc-auth-roles { display:flex; gap:8px; flex-wrap:wrap; }
 .nlc-auth-signup { width:min(100%,440px); margin:18px auto 0; text-align:center; color:var(--nlc-color-text-muted); font-size:13px; }
-.nlc-auth-signup button { border:0; background:transparent; color:#80621B; font:600 13px 'DM Sans',sans-serif; cursor:pointer; padding:4px; }
+.nlc-auth-signup button { border:0; background:transparent; color:var(--nlc-color-gold-700); font:600 13px 'DM Sans',sans-serif; cursor:pointer; padding:4px; }
 .nlc-auth-signup button:hover { text-decoration:underline; }
 .nlc-auth-signup button:focus-visible,.nlc-btn-gold:focus-visible,.nlc-input:focus-visible { outline:3px solid rgba(176,139,46,.35); outline-offset:2px; }
 .nlc-dashboard-content > main:has(.nlc-companies-page) { background:var(--surface) !important; color:var(--text); }
