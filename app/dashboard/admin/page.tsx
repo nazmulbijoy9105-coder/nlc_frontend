@@ -63,7 +63,7 @@ export default function AdminPage() {
       <div className="font-garamond" style={{fontSize:22,color:"var(--nlc-color-text-inverse)"}}>User Management</div>
       <button type="button" className="nlc-btn-gold" style={{width:"auto",padding:"8px 20px"}} onClick={()=>setShowCreate(value=>!value)}>{showCreate?"Close":"＋ Add User"}</button>
     </div>
-    {error&&<div role="alert" className="nlc-card" style={{marginBottom:16,color:"#FCA5A5"}}>{error}</div>}
+    {error&&<div role="alert" className="nlc-card" style={{marginBottom:16,color:"var(--nlc-color-danger-soft)"}}>{error}</div>}
     {showCreate&&<form onSubmit={createUser} className="nlc-card" style={{display:"grid",gap:12,marginBottom:18,maxWidth:680}}>
       <h2 className="sec-lbl gold">Create user account</h2>
       <label style={{display:"grid",gap:5,fontSize:12}}>Full name
