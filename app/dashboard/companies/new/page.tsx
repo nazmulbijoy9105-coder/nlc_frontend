@@ -86,7 +86,7 @@ export default function AddCompanyPage() {
     padding: '12px 16px', 
     background: 'rgba(30, 58, 95, 0.3)', 
     border: '1px solid rgba(200, 168, 75, 0.2)', 
-    color: '#e5e7eb', 
+    color: 'var(--nlc-color-border)', 
     borderRadius: 12, 
     fontSize: 14,
     outline: 'none',
@@ -95,7 +95,7 @@ export default function AddCompanyPage() {
   
   const labelStyle = { 
     fontSize: 12, 
-    color: '#9ca3af', 
+    color: 'var(--nlc-color-text-subtle)', 
     display: 'block', 
     marginBottom: 8,
     fontWeight: 500 
@@ -115,7 +115,7 @@ export default function AddCompanyPage() {
         fontSize: 13,
         fontWeight: 600,
         background: activeSection === section ? 'rgba(200, 168, 75, 0.2)' : 'rgba(255, 255, 255, 0.03)',
-        color: activeSection === section ? '#c8a84b' : '#6b7280',
+        color: activeSection === section ? 'var(--nlc-color-gold-500)' : 'var(--nlc-color-text-muted)',
         border: activeSection === section ? '1px solid rgba(200, 168, 75, 0.3)' : '1px solid transparent',
         transition: 'all 0.2s'
       }}
@@ -133,13 +133,13 @@ export default function AddCompanyPage() {
     cursor: 'pointer',
     background: value === true ? 'rgba(16, 185, 129, 0.2)' : value === false ? 'rgba(239, 68, 68, 0.1)' : 'rgba(148, 163, 184, 0.08)',
     border: value === true ? '1px solid rgba(16, 185, 129, 0.3)' : value === false ? '1px solid rgba(239, 68, 68, 0.2)' : '1px solid rgba(148, 163, 184, 0.25)',
-    color: value === true ? '#10b981' : value === false ? '#ef4444' : '#94a3b8',
+    color: value === true ? 'var(--nlc-color-success)' : value === false ? 'var(--nlc-color-danger)' : 'var(--nlc-color-text-subtle)',
     textAlign: 'center' as const,
     fontWeight: 600
   })
 
-  if (!roleLoaded) return <div role="status" style={{ padding: 48, color: '#9CA3AF' }}>Checking access…</div>
-  if (!['ADMIN_STAFF', 'SUPER_ADMIN'].includes(String(role))) return <div role="alert" style={{ padding: 48, color: '#B91C1C' }}>Access denied — company creation is restricted to authorised staff.</div>
+  if (!roleLoaded) return <div role="status" style={{ padding: 48, color: 'var(--nlc-color-text-subtle)' }}>Checking access…</div>
+  if (!['ADMIN_STAFF', 'SUPER_ADMIN'].includes(String(role))) return <div role="alert" style={{ padding: 48, color: 'var(--nlc-color-danger)' }}>Access denied — company creation is restricted to authorised staff.</div>
 
   return (
     <>
@@ -155,7 +155,7 @@ export default function AddCompanyPage() {
         }}>
           {error && (
             <div style={{ 
-              color: '#ef4444', 
+              color: 'var(--nlc-color-danger)', 
               marginBottom: 20, 
               fontSize: 14, 
               padding: '12px 16px',
@@ -171,7 +171,7 @@ export default function AddCompanyPage() {
             </div>
           )}
 
-          <div role="note" style={{padding:12,marginBottom:18,border:'1px solid rgba(201,168,76,.25)',borderRadius:10,color:'#cbd5e1',fontSize:11,lineHeight:1.6}}>Tax and enforcement facts must be entered from source records. The current backend requires explicit Yes/No values and cannot persist UNKNOWN for these fields. If you cannot substantiate a value, stop and obtain the missing evidence rather than guessing.</div>
+          <div role="note" style={{padding:12,marginBottom:18,border:'1px solid rgba(201,168,76,.25)',borderRadius:10,color:'var(--nlc-color-border-strong)',fontSize:11,lineHeight:1.6}}>Tax and enforcement facts must be entered from source records. The current backend requires explicit Yes/No values and cannot persist UNKNOWN for these fields. If you cannot substantiate a value, stop and obtain the missing evidence rather than guessing.</div>
 
           {/* Section Tabs */}
           <div style={{ display: 'flex', gap: 12, marginBottom: 28 }}>
@@ -257,7 +257,7 @@ export default function AddCompanyPage() {
                 </div>
 
                 <div style={{ marginTop: 24, marginBottom: 16 }}>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: '#c8a84b', marginBottom: 12 }}>Advance Tax Payments</div>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--nlc-color-gold-500)', marginBottom: 12 }}>Advance Tax Payments</div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 12 }}>
                     {['q1', 'q2', 'q3', 'q4'].map((q, i) => (
                       <div key={q}>
@@ -345,7 +345,7 @@ export default function AddCompanyPage() {
               </div>
             )}
 
-            <label style={{display:'flex',alignItems:'flex-start',gap:10,fontSize:12,lineHeight:1.6,color:'#9ca3af'}}>
+            <label style={{display:'flex',alignItems:'flex-start',gap:10,fontSize:12,lineHeight:1.6,color:'var(--nlc-color-text-subtle)'}}>
               <input type="checkbox" required checked={evidenceReviewed} onChange={event=>setEvidenceReviewed(event.target.checked)} />
               I checked the tax and enforcement answers against source records available to me. These are user-supplied facts and have not been independently verified by NLC.
             </label>
@@ -356,8 +356,8 @@ export default function AddCompanyPage() {
                 style={{ 
                   padding: '14px 32px', 
                   fontSize: 14, 
-                  background: 'linear-gradient(135deg, #c8a84b, #a88a3a)', 
-                  color: '#0a0e1a', 
+                  background: 'linear-gradient(135deg, var(--nlc-color-gold-500), var(--nlc-color-gold-600))', 
+                  color: 'var(--nlc-color-navy-950)', 
                   fontWeight: 700, 
                   border: 'none', 
                   borderRadius: 12, 
@@ -376,7 +376,7 @@ export default function AddCompanyPage() {
                   fontSize: 14, 
                   background: 'transparent', 
                   border: '1px solid rgba(200, 168, 75, 0.2)', 
-                  color: '#9ca3af', 
+                  color: 'var(--nlc-color-text-subtle)', 
                   borderRadius: 12, 
                   cursor: 'pointer',
                   transition: 'all 0.2s'
