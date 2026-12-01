@@ -31,7 +31,7 @@ export default function CompaniesPage() {
   const bandColor = (band: string) => band === "GREEN" ? "var(--nlc-color-success)"
     : band === "YELLOW" ? "var(--nlc-color-warning)"
     : band === "RED" ? "var(--nlc-color-danger)"
-    : band === "BLACK" ? "#6D3CA5" : "var(--nlc-color-text-muted)";
+    : band === "BLACK" ? "var(--nlc-color-accent-purple-strong)" : "var(--nlc-color-text-muted)";
 
   return (
     <div className="nlc-companies-page">
