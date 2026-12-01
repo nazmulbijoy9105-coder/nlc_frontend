@@ -397,7 +397,7 @@ export default function FinancePage() {
   }
 
   if (!isFinanceStaff && !isClient) {
-    return <div style={{ padding: 48, color: "#B91C1C", textAlign: "center" }}>Access denied — billing is limited to company clients and authorised finance staff.</div>
+    return <div style={{ padding: 48, color: "var(--nlc-color-danger)", textAlign: "center" }}>Access denied — billing is limited to company clients and authorised finance staff.</div>
   }
 
   const requiresReference = ["BANK_TRANSFER", "CHEQUE", "BKASH_MANUAL", "NAGAD_MANUAL"].includes(paymentMethod)
@@ -423,8 +423,8 @@ export default function FinancePage() {
         </label>
       </div>
 
-      {error && <div role="alert" style={{ padding: 12, borderRadius: 8, background: "rgba(185,28,28,.12)", color: "#FCA5A5", marginBottom: 14 }}>{error}</div>}
-      {notice && <div role="status" style={{ padding: 12, borderRadius: 8, background: "rgba(26,122,82,.14)", color: "#86EFAC", marginBottom: 14 }}>{notice}</div>}
+      {error && <div role="alert" style={{ padding: 12, borderRadius: 8, background: "rgba(185,28,28,.12)", color: "var(--nlc-color-danger-soft)", marginBottom: 14 }}>{error}</div>}
+      {notice && <div role="status" style={{ padding: 12, borderRadius: 8, background: "rgba(26,122,82,.14)", color: "var(--nlc-color-success-soft)", marginBottom: 14 }}>{notice}</div>}
 
       {!companies.length ? (
         <div className="nlc-card" style={{ color: "var(--text3)" }}>No company is available to this account. A company must be linked before billing can be used.</div>
@@ -601,7 +601,7 @@ export default function FinancePage() {
                                 />
                                 <div style={{ display: "flex", gap: 6 }}>
                                   <button className="nlc-btn-gold" disabled={busy || (submission.method === "CHEQUE" && !chequeClearance[submission.submission_id])} onClick={() => void approveSubmission(submission)}>Approve</button>
-                                  <button disabled={busy} onClick={() => void rejectSubmission(submission)} style={{ border: "1px solid rgba(220,80,80,.4)", color: "#FCA5A5", background: "transparent", borderRadius: 6, padding: "7px 10px", cursor: "pointer" }}>Reject</button>
+                                  <button disabled={busy} onClick={() => void rejectSubmission(submission)} style={{ border: "1px solid rgba(220,80,80,.4)", color: "var(--nlc-color-danger-soft)", background: "transparent", borderRadius: 6, padding: "7px 10px", cursor: "pointer" }}>Reject</button>
                                 </div>
                               </div>
                             ) : "—"}
