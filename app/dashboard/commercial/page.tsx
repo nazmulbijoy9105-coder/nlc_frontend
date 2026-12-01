@@ -208,7 +208,7 @@ export default function CommercialPage() {
   }
 
   if (!authorised) {
-    return <div style={{ padding: 48, textAlign: "center", color: "#FCA5A5" }}>Access denied — revenue and commercial operations are restricted to authorised finance staff.</div>
+    return <div style={{ padding: 48, textAlign: "center", color: "var(--nlc-color-danger-soft)" }}>Access denied — revenue and commercial operations are restricted to authorised finance staff.</div>
   }
   if (loading) return <div role="status" style={{ padding: 32, color: "var(--white-3)" }}>Loading commercial intelligence…</div>
 
@@ -232,8 +232,8 @@ export default function CommercialPage() {
         </label>
       </div>
 
-      {error && <div role="alert" style={{ padding: 12, borderRadius: 8, background: "rgba(185,28,28,.12)", color: "#FCA5A5", marginBottom: 16 }}>{error}</div>}
-      {notice && <div role="status" style={{ padding: 12, borderRadius: 8, background: "rgba(26,122,82,.14)", color: "#86EFAC", marginBottom: 16 }}>{notice}</div>}
+      {error && <div role="alert" style={{ padding: 12, borderRadius: 8, background: "rgba(185,28,28,.12)", color: "var(--nlc-color-danger-soft)", marginBottom: 16 }}>{error}</div>}
+      {notice && <div role="status" style={{ padding: 12, borderRadius: 8, background: "rgba(26,122,82,.14)", color: "var(--nlc-color-success-soft)", marginBottom: 16 }}>{notice}</div>}
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 12, marginBottom: 18 }}>
         {[
