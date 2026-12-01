@@ -56,6 +56,7 @@
   --nlc-color-navy-border: #2A405F;
   --nlc-color-black: #111827;
   --nlc-color-text-inverse: #F4F1EA;
+  --nlc-color-text-on-dark-muted: #C0CAD7;
   --nlc-color-gold-200: #F5E0A0;
   --nlc-color-gold-border-soft: rgba(201,168,76,.33);
   --nlc-color-gold-tint-10: rgba(201,168,76,.10);
@@ -231,4 +232,16 @@
   .nlc-auth-brand { min-height:205px; padding:25px 20px; }
   .nlc-auth-form-panel { padding:20px 14px 30px; }
   .nlc-auth-card { padding:23px 19px; }
+}
+
+/* Authentication split-screen: preserve the navy brand panel and light form workspace. */
+.nlc-auth-shell { background:var(--nlc-color-navy-950); }
+.nlc-auth-brand { background:var(--nlc-color-navy-950); }
+.nlc-auth-brand-message { border-left-color:var(--nlc-color-gold-border-soft); }
+.nlc-auth-tagline { color:var(--nlc-color-surface); }
+.nlc-auth-feature { color:var(--nlc-color-text-on-dark-muted); }
+.nlc-auth-confidential { color:var(--nlc-color-text-on-dark-muted); }
+@media (max-width:760px) {
+  .nlc-auth-brand { background:var(--nlc-color-navy-950); }
+  .nlc-auth-form-panel { background:var(--nlc-color-canvas); }
 }
