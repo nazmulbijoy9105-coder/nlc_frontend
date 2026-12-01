@@ -156,8 +156,8 @@ export default function DashboardPage() {
   const yellow = kpiScopeWarning ? null : kpis?.yellow_count ?? null;
   const redBlack = kpiScopeWarning ? null : kpis?.red_black_count ?? null;
   const distribution = totalRiskItems > 0
-    ? `conic-gradient(#199765 0 ${(Number(green || 0) / totalRiskItems) * 100}%, #D99A18 ${(Number(green || 0) / totalRiskItems) * 100}% ${((Number(green || 0) + Number(yellow || 0)) / totalRiskItems) * 100}%, #C84646 ${((Number(green || 0) + Number(yellow || 0)) / totalRiskItems) * 100}% 100%)`
-    : "conic-gradient(#E5E7EB 0 100%)";
+    ? `conic-gradient(var(--nlc-color-success) 0 ${(Number(green || 0) / totalRiskItems) * 100}%, var(--nlc-color-warning) ${(Number(green || 0) / totalRiskItems) * 100}% ${((Number(green || 0) + Number(yellow || 0)) / totalRiskItems) * 100}%, var(--nlc-color-danger) ${((Number(green || 0) + Number(yellow || 0)) / totalRiskItems) * 100}% 100%)`
+    : "conic-gradient(var(--nlc-color-border) 0 100%)";
 
   if (loading || !roleLoaded) return <div role="status" style={{ padding: 40, color: "var(--text2)" }}>Loading dashboard…</div>;
 
@@ -209,7 +209,7 @@ export default function DashboardPage() {
         <article className="nlc-dashboard-panel nlc-dashboard-health">
           <div className="nlc-dashboard-panel-heading"><div><h2>Compliance health</h2><p>Released company scores only</p></div><span className="nlc-dashboard-panel-icon">◉</span></div>
           <div className="nlc-dashboard-health-content">
-            <div className="nlc-dashboard-score-ring" style={{ background: averageScore === null || scoreReleasePending ? "conic-gradient(#E5E7EB 0 100%)" : `conic-gradient(#D99A18 0 ${averageScore}%, #E8EDF3 ${averageScore}% 100%)` }}>
+            <div className="nlc-dashboard-score-ring" style={{ background: averageScore === null || scoreReleasePending ? "conic-gradient(var(--nlc-color-border) 0 100%)" : `conic-gradient(var(--nlc-color-warning) 0 ${averageScore}%, var(--nlc-color-surface-muted) ${averageScore}% 100%)` }}>
               <div><strong>{!statutoryScoreAvailable || averageScore === null ? "—" : averageScore}</strong><span>{!statutoryScoreAvailable || averageScore === null ? "not released" : "of 100"}</span></div>
             </div>
             <div className="nlc-dashboard-health-details">
@@ -228,7 +228,7 @@ export default function DashboardPage() {
             <div className="nlc-dashboard-risk-content">
               <div className="nlc-dashboard-donut" style={{ background: distribution }}><div><strong>{totalRiskItems}</strong><span>evaluated</span></div></div>
               <div className="nlc-dashboard-legend">
-                {[["GREEN", green, "#199765"], ["YELLOW", yellow, "#D99A18"], ["RED / BLACK", redBlack, "#C84646"]].map(([label, count, color]) => <div key={String(label)}><span><i style={{ background: String(color) }} />{label}</span><strong>{count ?? "—"}</strong></div>)}
+                {[["GREEN", green, "var(--nlc-color-success)"], ["YELLOW", yellow, "var(--nlc-color-warning)"], ["RED / BLACK", redBlack, "var(--nlc-color-danger)"]].map(([label, count, color]) => <div key={String(label)}><span><i style={{ background: String(color) }} />{label}</span><strong>{count ?? "—"}</strong></div>)}
               </div>
             </div>
           )}
