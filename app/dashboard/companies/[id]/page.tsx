@@ -124,13 +124,13 @@ export default function CompanyProfilePage() {
       : evaluationStatus === 'FAILED'
         ? 'The latest evaluation failed. Previous risk bands are withheld.'
         : 'Product scoring is not currently released for this evaluation. Review signals remain separate from a published score.'
-  const bandColor = band==='GREEN'?'#1a7a52':band==='YELLOW'?'#D97706':band==='RED'?'#B91C1C':band==='NOT_EVALUATED'?'#6B7280':'#A855F7'
+  const bandColor = band==='GREEN'?'var(--nlc-color-success)':band==='YELLOW'?'var(--nlc-color-warning)':band==='RED'?'var(--nlc-color-danger)':band==='NOT_EVALUATED'?'var(--nlc-color-text-muted)':'var(--nlc-color-accent-purple)'
 
   const _v = (val: any) => val === null || val === undefined ? '—' : String(val)
   const _b = (val: any) => val === true ? '✅' : val === false ? '❌' : '❓'
   const _d = (val: any) => val ? new Date(val).toLocaleDateString('en-GB', {day:'2-digit',month:'short',year:'numeric'}) : '—'
 
-  const sevColor = (s: string) => s==='BLACK'?'#A855F7':s==='RED'?'#B91C1C':s==='YELLOW'?'#D97706':'#6B7280'
+  const sevColor = (s: string) => s==='BLACK'?'var(--nlc-color-accent-purple)':s==='RED'?'var(--nlc-color-danger)':s==='YELLOW'?'var(--nlc-color-warning)':'var(--nlc-color-text-muted)'
   const evaluationLabel = (flag: any) => {
     const state = flag.evaluation_state || flag.state || 'LEGACY_UNCLASSIFIED'
     if (state === 'REQUIRES_LAWYER_JUDGMENT') return 'LAWYER REVIEW REQUIRED'
@@ -170,16 +170,16 @@ export default function CompanyProfilePage() {
           <div style={{display:'flex',gap:10,flexWrap:'wrap'}}>
             <button className="nlc-btn-secondary" onClick={()=>router.push('/dashboard/companies/' + id + '/articles')}>Articles Review</button>
             {!isClient && <button className="nlc-btn-danger" onClick={()=>router.push('/dashboard/rescue?company_id=' + id)}>Rescue Plan</button>}
-            <button style={{background:'#0f233c',color:'#C9A84C',border:'1px solid rgba(201,168,76,.3)',padding:'8px 14px',borderRadius:7,fontSize:12,cursor:'pointer',fontFamily:"'DM Sans',sans-serif"}} onClick={async()=>{setActionError(null);try{await companiesApi.downloadPDF(id)}catch(e){setActionError(e instanceof Error?e.message:'PDF download failed.')}}}>Download PDF</button>
+            <button style={{background:'var(--nlc-color-navy-900)',color:'var(--nlc-color-gold-500)',border:'1px solid rgba(201,168,76,.3)',padding:'8px 14px',borderRadius:7,fontSize:12,cursor:'pointer',fontFamily:"'DM Sans',sans-serif"}} onClick={async()=>{setActionError(null);try{await companiesApi.downloadPDF(id)}catch(e){setActionError(e instanceof Error?e.message:'PDF download failed.')}}}>Download PDF</button>
             {!isClient && <button className="nlc-btn-primary" onClick={async()=>{setActionError(null);try{await companiesApi.evaluate(id);await load()}catch(e){setActionError(e instanceof Error?e.message:'Re-evaluation failed.')}}}>Re-evaluate</button>}
           </div>
         </div>
       </div>
 
-      {loadError && <div role="alert" style={{margin:'12px 20px',padding:'12px 16px',border:'1px solid #A94442',borderRadius:8,color:'#FCA5A5',fontSize:12}}>{loadError}</div>}
-      {actionError && <div role="alert" style={{margin:'12px 20px',padding:'12px 16px',border:'1px solid #A94442',borderRadius:8,color:'#FCA5A5',fontSize:12}}>{actionError}</div>}
+      {loadError && <div role="alert" style={{margin:'12px 20px',padding:'12px 16px',border:'1px solid var(--nlc-color-danger)',borderRadius:8,color:'var(--nlc-color-danger-soft)',fontSize:12}}>{loadError}</div>}
+      {actionError && <div role="alert" style={{margin:'12px 20px',padding:'12px 16px',border:'1px solid var(--nlc-color-danger)',borderRadius:8,color:'var(--nlc-color-danger-soft)',fontSize:12}}>{actionError}</div>}
       {!scoreReleased && (
-        <div role="status" style={{margin:'12px 20px',padding:'12px 16px',border:'1px solid #D6B65A',borderRadius:10,background:'rgba(214,182,90,0.08)',color:'var(--text)',fontSize:12,lineHeight:1.6}}>
+        <div role="status" style={{margin:'12px 20px',padding:'12px 16px',border:'1px solid var(--nlc-color-gold-500)',borderRadius:10,background:'rgba(214,182,90,0.08)',color:'var(--text)',fontSize:12,lineHeight:1.6}}>
           <strong>Authoritative compliance score not released.</strong> {scoreStatusDetail} Review signals remain separate from a published score and must not be treated as a legal opinion or compliance certificate.
         </div>
       )}
@@ -192,19 +192,19 @@ export default function CompanyProfilePage() {
           {/* Score Gauge */}
           <div style={{textAlign:'center',marginBottom:16}}>
             <svg width="160" height="100" viewBox="0 0 160 100">
-              <path d="M 13 90 A 67 67 0 0 1 147 90" fill="none" stroke="#E4E8EF" strokeWidth="8" strokeLinecap="round"/>
+              <path d="M 13 90 A 67 67 0 0 1 147 90" fill="none" stroke="var(--nlc-color-border)" strokeWidth="8" strokeLinecap="round"/>
               <path d="M 13 90 A 67 67 0 0 1 147 90" fill="none" stroke={bandColor} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${((score ?? 0)/100)*105} 105`}/>
               <text x="80" y="80" textAnchor="middle" fontSize="32" fontWeight="700" fill={bandColor} fontFamily="'DM Serif Display',serif">{score === null ? '—' : score}</text>
-              <text x="80" y="95" textAnchor="middle" fontSize="9" fill="#9CA3AF">/ 100</text>
+              <text x="80" y="95" textAnchor="middle" fontSize="9" fill="var(--nlc-color-text-subtle)">/ 100</text>
             </svg>
           </div>
 
           {/* Flag Counts */}
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginBottom:16}}>
-            {[['BLACK', band === 'NOT_EVALUATED' ? '—' : (blackFlags.length || company.black_flags || 0), '#A855F7'],
-              ['RED', band === 'NOT_EVALUATED' ? '—' : (redFlags.length || company.red_flags || 0), '#B91C1C'],
-              ['YELLOW', band === 'NOT_EVALUATED' ? '—' : (yellowFlags.length || company.yellow_flags || 0), '#D97706'],
-              ['TOTAL', band === 'NOT_EVALUATED' ? '—' : (flags.length || company.active_flags || company.violation_count || 0), '#6B7280'],
+            {[['BLACK', band === 'NOT_EVALUATED' ? '—' : (blackFlags.length || company.black_flags || 0), 'var(--nlc-color-accent-purple)'],
+              ['RED', band === 'NOT_EVALUATED' ? '—' : (redFlags.length || company.red_flags || 0), 'var(--nlc-color-danger)'],
+              ['YELLOW', band === 'NOT_EVALUATED' ? '—' : (yellowFlags.length || company.yellow_flags || 0), 'var(--nlc-color-warning)'],
+              ['TOTAL', band === 'NOT_EVALUATED' ? '—' : (flags.length || company.active_flags || company.violation_count || 0), 'var(--nlc-color-text-muted)'],
             ].map(([label,count,color]) => (
               <div key={label as string} className="nlc-card" style={{padding:'10px 12px',textAlign:'center'}}>
                 <div style={{fontSize:20,fontWeight:700,color:color as string,fontFamily:"'DM Serif Display',serif"}}>{count}</div>
@@ -253,8 +253,8 @@ export default function CompanyProfilePage() {
                       <div style={{fontSize:12,fontWeight:600,color:'var(--navy)'}}>{f.rule_name || f.rule_id}</div>
                       <div style={{fontSize:10,color:'var(--text3)'}}>{f.rule_id || 'Compliance finding'} • {evaluationLabel(f)}</div>
                     </div>
-                    {f.evaluation_state === 'REQUIRES_LAWYER_JUDGMENT' && <span style={{fontSize:9,color:'#9A6700',fontWeight:700}}>LAWYER REVIEW</span>}
-                    {f.is_black_override && <span style={{fontSize:9,color:'#A855F7',fontWeight:700}}>BLACK OVERRIDE</span>}
+                    {f.evaluation_state === 'REQUIRES_LAWYER_JUDGMENT' && <span style={{fontSize:9,color:'var(--nlc-color-warning-strong)',fontWeight:700}}>LAWYER REVIEW</span>}
+                    {f.is_black_override && <span style={{fontSize:9,color:'var(--nlc-color-accent-purple)',fontWeight:700}}>BLACK OVERRIDE</span>}
                   </div>
                 ))}
               </div>
@@ -265,7 +265,7 @@ export default function CompanyProfilePage() {
           {rescuePlan && rescueSteps.length > 0 && (
             <div className="nlc-card" style={{marginBottom:14}}>
               <div className="sec-lbl">Rescue Plan — {rescueSteps.length} Steps</div>
-              <div style={{height:6,background:'#E4E8EF',borderRadius:3,marginBottom:12,overflow:'hidden'}}>
+              <div style={{height:6,background:'var(--nlc-color-border)',borderRadius:3,marginBottom:12,overflow:'hidden'}}>
                 <div style={{height:'100%',width:`${(rescueSteps.filter((s:any)=>s.status==="COMPLETED").length/rescueSteps.length)*100}%`,background:'var(--teal)',borderRadius:3}} />
               </div>
               {rescueSteps.map((step:any, i:number) => (
@@ -305,7 +305,7 @@ export default function CompanyProfilePage() {
                   <span style={{fontSize:11,color:'var(--text3)'}}>
                     Evaluation: {ruleCoverage.evaluation_status || 'No evaluation snapshot'}
                   </span>
-                  <span style={{fontSize:10,fontWeight:700,color:ruleCoverage.report.validation_status === 'PASS' ? '#16845B' : '#B91C1C'}}>
+                  <span style={{fontSize:10,fontWeight:700,color:ruleCoverage.report.validation_status === 'PASS' ? 'var(--nlc-color-success)' : 'var(--nlc-color-danger)'}}>
                     {ruleCoverage.report.validation_status === 'PASS' ? 'INVARIANTS PASS' : 'INVARIANT FAILURE'}
                   </span>
                 </div>
@@ -335,7 +335,7 @@ export default function CompanyProfilePage() {
                   </div>
                 )}
                 {ruleCoverage.report.validation_violations?.length > 0 && (
-                  <ul style={{marginTop:10,paddingLeft:18,color:'#B91C1C',fontSize:10}}>
+                  <ul style={{marginTop:10,paddingLeft:18,color:'var(--nlc-color-danger)',fontSize:10}}>
                     {ruleCoverage.report.validation_violations.map((item:string,index:number) => <li key={index}>{item}</li>)}
                   </ul>
                 )}
@@ -360,7 +360,7 @@ export default function CompanyProfilePage() {
                     const value = h.score as number
                     return (
                       <div key={i} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'flex-end'}}>
-                        <div style={{width:'100%',height:`${Math.max(value,2)}%`,background:value>=70?'#1a7a52':value>=40?'#D97706':'#B91C1C',borderRadius:2,minHeight:2}} title={`${value}/100`} />
+                        <div style={{width:'100%',height:`${Math.max(value,2)}%`,background:value>=70?'var(--nlc-color-success)':value>=40?'var(--nlc-color-warning)':'var(--nlc-color-danger)',borderRadius:2,minHeight:2}} title={`${value}/100`} />
                         {i === releasedScoreHistory.slice(-12).length-1 && <div style={{fontSize:9,color:'var(--text3)',marginTop:2}}>{value}</div>}
                       </div>
                     )
@@ -383,7 +383,7 @@ export default function CompanyProfilePage() {
                   <div key={run.evaluation_run_id} style={{padding:'10px 12px',background:'var(--surface)',borderRadius:6,border:'1px solid var(--border)'}}>
                     <div style={{display:'flex',justifyContent:'space-between',gap:10,alignItems:'center'}}>
                       <strong style={{fontSize:11,color:'var(--navy)'}}>{_d(run.calculated_at)}</strong>
-                      <span style={{fontSize:9,fontWeight:700,color:run.score_available ? '#16845B' : '#6B7280'}}>
+                      <span style={{fontSize:9,fontWeight:700,color:run.score_available ? 'var(--nlc-color-success)' : 'var(--nlc-color-text-muted)'}}>
                         {run.score_available ? run.risk_band : run.evaluation_status.replaceAll('_',' ')}
                       </span>
                     </div>
@@ -403,29 +403,29 @@ export default function CompanyProfilePage() {
                     <div style={{marginTop:3,fontSize:9,color:'var(--text3)',lineHeight:1.5}}>
                       Legal verification: {Object.entries(run.verification_status_counts || {}).map(([state,count]) => `${state} ${count}`).join(' · ') || 'not collected'}
                     </div>
-                    <div style={{marginTop:5,fontSize:9,color:run.outcome_rule_id_parity ? '#16845B' : '#B45309',lineHeight:1.5}}>
+                    <div style={{marginTop:5,fontSize:9,color:run.outcome_rule_id_parity ? 'var(--nlc-color-success)' : 'var(--nlc-color-warning-strong)',lineHeight:1.5}}>
                       Canonical ID reconciliation: {run.canonical_rule_count ?? '—'} canonical · {run.rule_catalogue_count ?? '—'} catalogue rows · {run.outcome_rule_ids_count ?? '—'} outcome IDs · {run.outcome_rule_id_parity && run.catalogue_count_matches_canonical ? 'EXACT MATCH' : (run.missing_canonical_rule_ids?.length ?? 0) === 0 && (run.unmapped_outcome_rule_ids?.length ?? 0) > 0 ? 'LEGACY EXTRA IDS PRESERVED' : 'REVIEW REQUIRED'}
                     </div>
                     {(run.missing_canonical_rule_ids?.length ?? 0) > 0 && (
-                      <div style={{marginTop:3,fontSize:9,color:'#B91C1C',lineHeight:1.5}}>
+                      <div style={{marginTop:3,fontSize:9,color:'var(--nlc-color-danger)',lineHeight:1.5}}>
                         Missing canonical outcomes ({run.missing_canonical_rule_ids.length}): {run.missing_canonical_rule_ids.slice(0,5).join(', ')}{run.missing_canonical_rule_ids.length > 5 ? '…' : ''}
                       </div>
                     )}
                     {(run.unmapped_outcome_rule_ids?.length ?? 0) > 0 && (
-                      <div style={{marginTop:3,fontSize:9,color:'#B45309',lineHeight:1.5}}>
+                      <div style={{marginTop:3,fontSize:9,color:'var(--nlc-color-warning-strong)',lineHeight:1.5}}>
                         Unmapped historical IDs preserved outside the current registry: {run.unmapped_outcome_rule_ids.join(', ')}
                       </div>
                     )}
                     {(run.duplicate_outcome_rule_ids?.length ?? 0) > 0 && (
-                      <div style={{marginTop:3,fontSize:9,color:'#B91C1C',lineHeight:1.5}}>
+                      <div style={{marginTop:3,fontSize:9,color:'var(--nlc-color-danger)',lineHeight:1.5}}>
                         Duplicate historical outcome IDs: {run.duplicate_outcome_rule_ids.join(', ')}
                       </div>
                     )}
-                    <div style={{marginTop:5,fontSize:9,color:(run.evidence_reference_count ?? 0) > 0 && (run.unattributed_profile_record_count ?? 0) === 0 ? 'var(--text3)' : '#B45309',lineHeight:1.5}}>
+                    <div style={{marginTop:5,fontSize:9,color:(run.evidence_reference_count ?? 0) > 0 && (run.unattributed_profile_record_count ?? 0) === 0 ? 'var(--text3)' : 'var(--nlc-color-warning-strong)',lineHeight:1.5}}>
                       Evidence provenance: {run.evidence_reference_count ?? 0} evidence references · {run.unattributed_profile_record_count ?? 0} unattributed profile records
                     </div>
                     {!run.evidence_reference_present && (
-                      <div style={{marginTop:3,fontSize:9,color:'#B45309',lineHeight:1.5}}>
+                      <div style={{marginTop:3,fontSize:9,color:'var(--nlc-color-warning-strong)',lineHeight:1.5}}>
                         No evidence references are bound to this run snapshot. Treat legacy profile facts as unverified; do not infer compliance or a breach.
                       </div>
                     )}
@@ -471,7 +471,7 @@ export default function CompanyProfilePage() {
                 {activity.map((item:any) => {
                   const needsAttention = item.status === 'attention_required'
                   const statusLabel = needsAttention ? 'Needs attention' : item.status === 'dispatched' ? 'Dispatched' : 'Pending'
-                  const statusColor = needsAttention ? '#B91C1C' : item.status === 'dispatched' ? 'var(--teal)' : '#D97706'
+                  const statusColor = needsAttention ? 'var(--nlc-color-danger)' : item.status === 'dispatched' ? 'var(--teal)' : 'var(--nlc-color-warning)'
                   return (
                     <div key={item.event_id} style={{paddingBottom:9,borderBottom:'1px solid var(--border)'}}>
                       <div style={{fontSize:11,fontWeight:600,color:'var(--navy)',lineHeight:1.45}}>{item.title}</div>
@@ -500,7 +500,7 @@ export default function CompanyProfilePage() {
             ].map(([k,v]) => (
               <div key={k} style={{display:'flex',justifyContent:'space-between',padding:'7px 0',borderBottom:'1px solid var(--border)'}}>
                 <span style={{fontSize:11,color:'var(--text3)'}}>{k}</span>
-                <span style={{fontSize:11,fontWeight:600,color: String(v).includes('✅')?'var(--teal)':String(v).includes('❌')?'#B91C1C':'var(--navy)'}}>{v}</span>
+                <span style={{fontSize:11,fontWeight:600,color: String(v).includes('✅')?'var(--teal)':String(v).includes('❌')?'var(--nlc-color-danger)':'var(--navy)'}}>{v}</span>
               </div>
             ))}
           </div>
@@ -522,7 +522,7 @@ export default function CompanyProfilePage() {
           </div>
 
           {/* Service Assessment */}
-          <div className="nlc-card" style={{marginBottom:12,borderTop: band==='BLACK'||band==='RED' ? '3px solid #B91C1C' : band==='YELLOW' ? '3px solid #D97706' : '3px solid var(--teal)'}}>
+          <div className="nlc-card" style={{marginBottom:12,borderTop: band==='BLACK'||band==='RED' ? '3px solid var(--nlc-color-danger)' : band==='YELLOW' ? '3px solid var(--nlc-color-warning)' : '3px solid var(--teal)'}}>
             <div className="sec-lbl">Recommended Services</div>
             {(band === 'BLACK' || band === 'RED') && (
               <>
