@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const read = (path) => readFileSync(new URL(\`../\${path}\`, import.meta.url), "utf8");
+const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 
 test("dashboard navigation uses Lucide icons and accessible mobile controls", () => {
   const layout = read("app/dashboard/layout.tsx");
@@ -21,7 +21,7 @@ test("canonical palette and responsive workspace tokens are loaded", () => {
   const tokens = read("app/design-system.css");
   assert.match(root, /design-system\.css/);
   for (const token of ["--nlc-color-navy-950", "--nlc-color-gold-500", "--nlc-color-canvas", "--nlc-color-text", "--nlc-color-danger-bg"]) {
-    assert.ok(tokens.includes(token), \`missing design token \${token}\`);
+    assert.ok(tokens.includes(token), "missing design token " + token);
   }
   assert.match(tokens, /@media \(max-width:767px\)/);
   assert.match(tokens, /@media \(prefers-reduced-motion:reduce\)/);
