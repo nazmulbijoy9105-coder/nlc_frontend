@@ -4,9 +4,9 @@ import { ApiError, rulesApi } from "@/lib/api";
 import { useCurrentUserRole } from "@/lib/use-current-user-role";
 
 const verificationStyles: Record<string, { label: string; color: string; background: string; border: string }> = {
-  VERIFIED: { label: "Independently verified", color: "#166534", background: "#F0FDF4", border: "#BBF7D0" },
-  PENDING: { label: "Independent review pending", color: "#92400E", background: "#FFFBEB", border: "#FDE68A" },
-  DISPUTED: { label: "Disputed", color: "#991B1B", background: "#FEF2F2", border: "#FECACA" },
+  VERIFIED: { label: "Independently verified", color: "var(--nlc-color-success-strong)", background: "var(--nlc-color-success-bg)", border: "var(--nlc-color-success-border)" },
+  PENDING: { label: "Independent review pending", color: "var(--nlc-color-warning-strong)", background: "var(--nlc-color-warning-bg)", border: "var(--nlc-color-warning-border)" },
+  DISPUTED: { label: "Disputed", color: "var(--nlc-color-danger-strong)", background: "var(--nlc-color-danger-bg)", border: "var(--nlc-color-danger-border)" },
 };
 
 export default function RulesPage() {
@@ -40,7 +40,7 @@ export default function RulesPage() {
 
   if (!roleLoaded) return <div role="status" style={{padding:40}}>Checking access…</div>;
   if (role !== "SUPER_ADMIN") return (
-    <div role="alert" style={{padding:60,textAlign:"center",color:"#B91C1C"}}>
+    <div role="alert" style={{padding:60,textAlign:"center",color:"var(--nlc-color-danger)"}}>
       Access denied — Rules Engine is restricted to Super Administrators.
     </div>
   );
@@ -67,14 +67,14 @@ export default function RulesPage() {
         <button type="button" className="nlc-btn-ghost" onClick={() => setRetry((value) => value + 1)}>Retry</button>
       </div>}
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:14,marginBottom:18}}>
-        {[["Total Rules",rules.length,"var(--navy-3)"],["Active Rules",activeCount,"var(--teal)"],["Scoring Rules",scoringCount,"var(--red)"],["Black Overrides",blackCount,"#0A0A0A"],["Modules",modules.length,"var(--teal)"]].map(([label,value,color])=>(
+        {[["Total Rules",rules.length,"var(--navy-3)"],["Active Rules",activeCount,"var(--teal)"],["Scoring Rules",scoringCount,"var(--red)"],["Black Overrides",blackCount,"var(--nlc-color-black)"],["Modules",modules.length,"var(--teal)"]].map(([label,value,color])=>(
           <div key={String(label)} className="nlc-card" style={{borderTop:`3px solid ${String(color)}`,textAlign:"center"}}>
             <div className="font-garamond" style={{fontSize:26,color:String(color),lineHeight:1}}>{value}</div>
             <div className="font-mono" style={{fontSize:9,color:"var(--text3)",marginTop:4,letterSpacing:".1em",textTransform:"uppercase"}}>{label}</div>
           </div>
         ))}
       </div>
-      <div role="note" style={{padding:"12px 14px",marginBottom:16,border:"1px solid #FDE68A",borderLeft:"3px solid #D97706",borderRadius:8,background:"#FFFBEB",color:"#78350F",fontSize:12,lineHeight:1.55}}>
+      <div role="note" style={{padding:"12px 14px",marginBottom:16,border:"1px solid var(--nlc-color-warning-border)",borderLeft:"3px solid var(--nlc-color-warning)",borderRadius:8,background:"var(--nlc-color-warning-bg)",color:"var(--nlc-color-warning-strong)",fontSize:12,lineHeight:1.55}}>
         <strong>ILRMF release status:</strong> {activeCount}/85 catalogue entries active; {scoringCount}/85 rules enabled for product assessment and scoring. Runtime deductions require a confirmed, applicable violation; UNKNOWN facts do not reduce scores. Product-owner attestation authorizes product release but does not constitute independent legal verification. {pendingCount} rule(s) remain pending independent legal/source review.
       </div>
       <div className="nlc-card">

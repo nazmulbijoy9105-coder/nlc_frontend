@@ -1,42 +1,50 @@
 "use client"
 import { useState, useEffect } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
+import {
+  LayoutDashboard, Building2, Files, Flag, BarChart3, Wallet,
+  FolderOpen, Settings, ClipboardList, Scale, BookOpen, UserRound, LogOut,
+  Menu, type LucideIcon,
+} from 'lucide-react'
 import { isAuthenticated, clearAuth, setUser as storeUser } from '@/lib/auth'
 import { authApi } from '@/lib/api'
 
-const adminNav = [
+type NavItem = { label: string; icon: LucideIcon; href: string }
+type NavGroup = { section: string; items: NavItem[] }
+
+const adminNav: NavGroup[] = [
   { section: 'Main', items: [
-    { label: 'Dashboard', icon: '◈', href: '/dashboard' },
-    { label: 'Companies', icon: '⊞', href: '/dashboard/companies' },
-    { label: 'Filings', icon: '📋', href: '/dashboard/filings' },
-    { label: 'Rescue Cases', icon: '⚑', href: '/dashboard/rescue' },
+    { label: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' },
+    { label: 'Companies', icon: Building2, href: '/dashboard/companies' },
+    { label: 'Filings', icon: Files, href: '/dashboard/filings' },
+    { label: 'Rescue Cases', icon: Flag, href: '/dashboard/rescue' },
   ]},
   { section: 'Intelligence', items: [
-    { label: 'Revenue Intel', icon: '◎', href: '/dashboard/commercial' },
-    { label: 'Billing & Collections', icon: '৳', href: '/dashboard/finance' },
-    { label: 'Documents', icon: '◻', href: '/dashboard/documents' },
+    { label: 'Revenue Intel', icon: BarChart3, href: '/dashboard/commercial' },
+    { label: 'Billing & Collections', icon: Wallet, href: '/dashboard/finance' },
+    { label: 'Documents', icon: FolderOpen, href: '/dashboard/documents' },
   ]},
   { section: 'System', items: [
-    { label: 'Admin', icon: '⚙', href: '/dashboard/admin' },
-    { label: 'Portfolio Evaluation', icon: '▣', href: '/dashboard/admin/portfolio-compliance' },
-    { label: 'Rules Engine', icon: '⚖', href: '/dashboard/rules' },
-    { label: 'Legal Basis', icon: '§', href: '/dashboard/legal-basis' },
-    { label: 'Source Governance', icon: '▤', href: '/dashboard/admin/legal-provenance' },
-    { label: 'My Profile', icon: '◆', href: '/dashboard/profile' },
+    { label: 'Admin', icon: Settings, href: '/dashboard/admin' },
+    { label: 'Portfolio Evaluation', icon: ClipboardList, href: '/dashboard/admin/portfolio-compliance' },
+    { label: 'Rules Engine', icon: Scale, href: '/dashboard/rules' },
+    { label: 'Legal Basis', icon: BookOpen, href: '/dashboard/legal-basis' },
+    { label: 'Source Governance', icon: Files, href: '/dashboard/admin/legal-provenance' },
+    { label: 'My Profile', icon: UserRound, href: '/dashboard/profile' },
   ]},
 ]
 
-const clientNav = [
+const clientNav: NavGroup[] = [
   { section: 'My Company', items: [
-    { label: 'Dashboard', icon: '◈', href: '/dashboard' },
-    { label: 'My Company', icon: '⊞', href: '/dashboard/companies' },
-    { label: 'Filings', icon: '📋', href: '/dashboard/filings' },
-    { label: 'Billing', icon: '৳', href: '/dashboard/finance' },
-    { label: 'Legal Basis', icon: '§', href: '/dashboard/legal-basis' },
+    { label: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' },
+    { label: 'My Company', icon: Building2, href: '/dashboard/companies' },
+    { label: 'Filings', icon: Files, href: '/dashboard/filings' },
+    { label: 'Billing', icon: Wallet, href: '/dashboard/finance' },
+    { label: 'Legal Basis', icon: BookOpen, href: '/dashboard/legal-basis' },
   ]},
   { section: 'Documents', items: [
-    { label: 'Documents', icon: '◻', href: '/dashboard/documents' },
-    { label: 'My Profile', icon: '◆', href: '/dashboard/profile' },
+    { label: 'Documents', icon: FolderOpen, href: '/dashboard/documents' },
+    { label: 'My Profile', icon: UserRound, href: '/dashboard/profile' },
   ]},
 ]
 
@@ -50,7 +58,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   useEffect(() => {
     let cancelled = false
-
     const verifySession = async () => {
       try {
         const authenticated = await isAuthenticated()
@@ -60,7 +67,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           router.replace('/')
           return
         }
-
         const response = await authApi.me()
         const currentUser = response?.user ?? response
         if (cancelled) return
@@ -69,15 +75,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           router.replace('/')
           return
         }
-
         storeUser(currentUser)
         setSessionUnavailable(false)
         setUser(currentUser)
       } catch (error) {
         if (cancelled) return
-        const status = error instanceof Error && 'status' in error
-          ? Number(error.status)
-          : 0
+        const status = error instanceof Error && 'status' in error ? Number(error.status) : 0
         if (status === 429 || status >= 500) {
           setSessionUnavailable(true)
           return
@@ -86,28 +89,25 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         router.replace('/')
       }
     }
-
     void verifySession()
-    return () => {
-      cancelled = true
-    }
+    return () => { cancelled = true }
   }, [router, retryNonce])
 
   if (!user) return (
-    <div style={{padding:40,color:'#9CA3AF'}}>
+    <div className="nlc-session-state" role={sessionUnavailable ? 'alert' : 'status'}>
       {sessionUnavailable ? (
-        <div role="alert">
+        <>
           <p>We cannot verify your session because the authentication service is temporarily unavailable. Your saved sign-in credentials have been retained.</p>
-          <button type="button" onClick={() => setRetryNonce(value => value + 1)}>Retry session verification</button>
-        </div>
-      ) : 'Loading...'}
+          <button type="button" className="nlc-button nlc-button-secondary" onClick={() => setRetryNonce(value => value + 1)}>Retry session verification</button>
+        </>
+      ) : 'Loading…'}
     </div>
   )
 
   const isClient = user.role?.includes('CLIENT')
-  const nav = isClient ? clientNav : adminNav.map(g => ({
-    ...g,
-    items: g.items.filter(i =>
+  const nav = isClient ? clientNav : adminNav.map(group => ({
+    ...group,
+    items: group.items.filter(i =>
       (i.href !== '/dashboard/rules' || user.role === 'SUPER_ADMIN') &&
       (i.href !== '/dashboard/admin/portfolio-compliance' || user.role === 'SUPER_ADMIN') &&
       (i.href !== '/dashboard/admin/legal-provenance' || user.role === 'SUPER_ADMIN') &&
@@ -115,70 +115,74 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       (i.href !== '/dashboard/commercial' || ['ADMIN_STAFF', 'SUPER_ADMIN'].includes(user.role)) &&
       (i.href !== '/dashboard/finance' || ['ADMIN_STAFF', 'SUPER_ADMIN'].includes(user.role))
     ),
-  })).filter(g => g.items.length > 0)
+  })).filter(group => group.items.length > 0)
+
   const handleLogout = async () => {
-    try {
-      await authApi.logout()
-    } catch {
-      // Local credentials must still be cleared if server-side logout is unavailable.
-    } finally {
+    try { await authApi.logout() }
+    catch { /* Local credentials must still be cleared if server-side logout is unavailable. */ }
+    finally {
       clearAuth()
       router.replace('/')
     }
   }
-  const initials = user?.full_name?.split(' ').map((n: string) => n[0]).join('').slice(0, 2).toUpperCase() || 'U'
+  const initials = user?.full_name?.split(' ').map((name: string) => name[0]).join('').slice(0, 2).toUpperCase() || 'U'
+  const currentTitle = nav.flatMap(group => group.items).find(item =>
+    pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))
+  )?.label || 'Dashboard'
 
   return (
-    <div style={{display:'flex',minHeight:'100vh',overflow:'hidden'}}>
-      {mobileNavOpen && <button type="button" aria-label="Close navigation" className="nlc-dashboard-backdrop" onClick={() => setMobileNavOpen(false)} />}
-      <aside className="nlc-dashboard-sidebar" data-open={mobileNavOpen} style={{width:232,minHeight:'100vh',background:'#07172B',display:'flex',flexDirection:'column',flexShrink:0,borderRight:'1px solid rgba(255,255,255,.04)'}}>
-        <div style={{padding:'24px 20px 20px',borderBottom:'1px solid rgba(255,255,255,.06)'}}>
-          <div className="font-garamond" style={{fontSize:18,color:'#C9A84C',letterSpacing:'.02em',lineHeight:1.15}}>
-            Neum Lex
-            <span style={{display:'block',fontSize:10,color:'#E2C46A',letterSpacing:'.18em',fontFamily:"'JetBrains Mono',monospace",marginTop:3,opacity:.7}}>COUNSEL</span>
-          </div>
-          <div style={{fontSize:9,color:'rgba(255,255,255,.22)',letterSpacing:'.12em',fontFamily:"'JetBrains Mono',monospace",textTransform:'uppercase',marginTop:6}}>
-            {isClient ? 'Client Portal' : 'RJSC Intelligence'}
-          </div>
+    <div className="nlc-app-shell">
+      {mobileNavOpen && (
+        <button type="button" aria-label="Close navigation" className="nlc-dashboard-backdrop" onClick={() => setMobileNavOpen(false)} />
+      )}
+      <aside className="nlc-dashboard-sidebar" data-open={mobileNavOpen}>
+        <div className="nlc-sidebar-brand">
+          <div className="nlc-brand-name">Neum Lex<span>COUNSEL</span></div>
+          <div className="nlc-brand-caption">{isClient ? 'Client Portal' : 'RJSC Intelligence'}</div>
         </div>
-        <nav style={{flex:1,padding:'12px 8px'}}>
+        <nav id="nlc-primary-navigation" className="nlc-sidebar-nav" aria-label="Primary navigation">
           {nav.map(group => (
-            <div key={group.section}>
-              <div style={{fontSize:8.5,color:'rgba(255,255,255,.2)',letterSpacing:'.14em',fontFamily:"'JetBrains Mono',monospace",textTransform:'uppercase',padding:'14px 12px 6px'}}>{group.section}</div>
+            <div key={group.section} className="nlc-nav-group">
+              <div className="nlc-nav-section">{group.section}</div>
               {group.items.map(item => {
                 const active = pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))
+                const Icon = item.icon
                 return (
-                  <button key={item.href} onClick={() => { router.push(item.href); setMobileNavOpen(false); }} style={{width:'100%',padding:'9px 12px',display:'flex',alignItems:'center',gap:10,background:active?'rgba(201,168,76,.12)':'transparent',border:'none',borderRadius:7,color:active?'#E2C46A':'rgba(255,255,255,.45)',cursor:'pointer',textAlign:'left',fontSize:12.5,fontFamily:"'DM Sans',sans-serif",fontWeight:active?600:500,marginBottom:1,transition:'all .15s'}}>
-                    <span style={{fontSize:13,width:16,textAlign:'center',opacity:active?1:.8}}>{item.icon}</span>{item.label}
+                  <button
+                    key={item.href}
+                    type="button"
+                    aria-current={active ? 'page' : undefined}
+                    className={`nlc-nav-item${active ? ' is-active' : ''}`}
+                    onClick={() => { router.push(item.href); setMobileNavOpen(false) }}
+                  >
+                    <Icon aria-hidden="true" size={17} strokeWidth={1.8} />
+                    <span>{item.label}</span>
                   </button>
                 )
               })}
             </div>
           ))}
         </nav>
-        <div style={{padding:'14px 16px',borderTop:'1px solid rgba(255,255,255,.06)'}}>
-          <div style={{color:'rgba(255,255,255,.28)',fontSize:10,marginTop:10,fontFamily:"'JetBrains Mono',monospace",lineHeight:1.6}}>
-            <span style={{color:'#C9A84C'}}>●</span> {user.role?.replace('_',' ')}<br/>{user.email}
-          </div>
-          <button onClick={handleLogout} style={{width:'100%',padding:'8px 12px',marginTop:10,background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.08)',borderRadius:6,color:'rgba(255,255,255,.4)',fontSize:11,cursor:'pointer',fontFamily:"'DM Sans',sans-serif",transition:'all .15s'}}>← Sign Out</button>
+        <div className="nlc-sidebar-account">
+          <div className="nlc-account-meta"><span className="nlc-account-dot" />{user.role?.replace('_', ' ')}</div>
+          <div className="nlc-account-email">{user.email}</div>
+          <button type="button" className="nlc-signout" onClick={handleLogout}>
+            <LogOut size={15} aria-hidden="true" /> Sign out
+          </button>
         </div>
       </aside>
-      <div className="nlc-dashboard-content" style={{flex:1,display:'flex',flexDirection:'column',overflow:'hidden'}}>
-        <header style={{height:58,background:'#0E2340',borderBottom:'1px solid #2a3f6b',display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 28px',flexShrink:0}}>
-          <button type="button" className="nlc-dashboard-menu" aria-label="Open navigation" aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen(true)}>☰</button>
-          <div className="font-garamond" style={{fontSize:15,fontWeight:600,color:'#f4f1ea',letterSpacing:'.02em'}}>
-            {nav.flatMap(g=>g.items).find(i=>pathname===i.href||(i.href!=='/dashboard'&&pathname.startsWith(i.href)))?.label||'Dashboard'}
-          </div>
-          <div style={{display:'flex',alignItems:'center',gap:16}}>
-            <div style={{width:32,height:32,borderRadius:'50%',background:'linear-gradient(135deg,#16325A,#07172B)',display:'flex',alignItems:'center',justifyContent:'center',border:'2px solid #C9A84C',boxShadow:'0 0 0 2px rgba(201,168,76,.2)'}}>
-              <span style={{color:'#C9A84C',fontSize:10,fontWeight:700,fontFamily:"'JetBrains Mono',monospace"}}>{initials}</span>
-            </div>
-          </div>
+      <div className="nlc-dashboard-content">
+        <header className="nlc-topbar">
+          <button type="button" className="nlc-dashboard-menu" aria-label="Open navigation" aria-expanded={mobileNavOpen} aria-controls="nlc-primary-navigation" onClick={() => setMobileNavOpen(true)}>
+            <Menu size={19} aria-hidden="true" />
+          </button>
+          <div className="nlc-topbar-title">{currentTitle}</div>
+          <div className="nlc-user-avatar" aria-label={`Signed in as ${user.full_name || user.email}`}>{initials}</div>
         </header>
-        <main style={{flex:1,overflow:'auto',background:'#07172B'}}>{children}</main>
-        <footer style={{padding:'9px 24px',borderTop:'1px solid #2a3f6b',background:'#0E2340',fontSize:10,color:'rgba(255,255,255,.25)',display:'flex',justifyContent:'space-between',fontFamily:"'JetBrains Mono',monospace"}}>
-          <span>NEUM LEX COUNSEL ∙ RJSC Compliance Intelligence ∙ v1.0</span>
-          <span>Intelligence only — not legal advice ∙ CONFIDENTIAL</span>
+        <main className="nlc-workspace">{children}</main>
+        <footer className="nlc-footer">
+          <span>NEUM LEX COUNSEL · RJSC Compliance Intelligence · v1.0</span>
+          <span>Intelligence only — not legal advice · CONFIDENTIAL</span>
         </footer>
       </div>
     </div>

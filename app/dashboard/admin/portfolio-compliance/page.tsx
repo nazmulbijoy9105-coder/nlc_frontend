@@ -125,64 +125,64 @@ export default function PortfolioCompliancePage() {
     }
   };
 
-  if (!loaded) return <div style={{padding:32,color:"#e5e7eb"}}>Loading authorization…</div>;
-  if (role !== "SUPER_ADMIN") return <div role="alert" style={{padding:32,color:"#fecaca"}}>SUPER_ADMIN access is required for portfolio reactivation and evaluation.</div>;
+  if (!loaded) return <div style={{padding:32,color:"var(--nlc-color-border)"}}>Loading authorization…</div>;
+  if (role !== "SUPER_ADMIN") return <div role="alert" style={{padding:32,color:"var(--nlc-color-danger-border)"}}>SUPER_ADMIN access is required for portfolio reactivation and evaluation.</div>;
 
   return (
-    <div style={{padding:24,maxWidth:1180,margin:"0 auto",color:"#e5e7eb"}}>
+    <div style={{padding:24,maxWidth:1180,margin:"0 auto",color:"var(--nlc-color-border)"}}>
       <header style={{marginBottom:24}}>
-        <p style={{fontSize:11,letterSpacing:2,color:"#C9A84C"}}>SUPER_ADMIN · RELEASE OPERATIONS</p>
+        <p style={{fontSize:11,letterSpacing:2,color:"var(--nlc-color-gold-500)"}}>SUPER_ADMIN · RELEASE OPERATIONS</p>
         <h1 style={{fontSize:28,fontWeight:700,margin:"8px 0"}}>Portfolio compliance evaluation</h1>
-        <p style={{color:"#9ca3af",lineHeight:1.6}}>Reactivate selected platform records without changing statutory status or evidence, then evaluate every active company and validate its authoritative run before enabling PDF access.</p>
+        <p style={{color:"var(--nlc-color-text-subtle)",lineHeight:1.6}}>Reactivate selected platform records without changing statutory status or evidence, then evaluate every active company and validate its authoritative run before enabling PDF access.</p>
       </header>
 
-      <section style={{background:"#10243d",border:"1px solid #29415f",borderRadius:12,padding:20,marginBottom:20}}>
+      <section style={{background:"var(--nlc-color-navy-900)",border:"1px solid var(--nlc-color-navy-700)",borderRadius:12,padding:20,marginBottom:20}}>
         <h2 style={{fontSize:17,fontWeight:650,marginBottom:8}}>Inactive platform records ({inactive.length})</h2>
-        <p style={{fontSize:12,color:"#aab7c8",marginBottom:12}}>Only the platform is_active flag is changed. company_status, dormant status, statutory facts, evidence and historical runs are preserved.</p>
-        {inactive.length === 0 ? <p style={{color:"#aab7c8"}}>No inactive records found.</p> : inactive.map((row) => (
-          <label key={row.company_id} style={{display:"flex",alignItems:"center",gap:12,padding:"10px 0",borderTop:"1px solid #29415f",fontSize:13}}>
+        <p style={{fontSize:12,color:"var(--nlc-color-text-subtle)",marginBottom:12}}>Only the platform is_active flag is changed. company_status, dormant status, statutory facts, evidence and historical runs are preserved.</p>
+        {inactive.length === 0 ? <p style={{color:"var(--nlc-color-text-subtle)"}}>No inactive records found.</p> : inactive.map((row) => (
+          <label key={row.company_id} style={{display:"flex",alignItems:"center",gap:12,padding:"10px 0",borderTop:"1px solid var(--nlc-color-navy-700)",fontSize:13}}>
             <input type="checkbox" checked={selected.includes(row.company_id)} onChange={() => toggle(row.company_id)} />
-            <span style={{flex:1}}><strong>{row.company_name}</strong><small style={{display:"block",color:"#9ca3af"}}>{row.registration_number}</small></span>
-            <span style={{fontSize:11,color:"#aab7c8"}}>Statutory: {row.company_status}{row.is_dormant ? " · Dormant" : ""}</span>
+            <span style={{flex:1}}><strong>{row.company_name}</strong><small style={{display:"block",color:"var(--nlc-color-text-subtle)"}}>{row.registration_number}</small></span>
+            <span style={{fontSize:11,color:"var(--nlc-color-text-subtle)"}}>Statutory: {row.company_status}{row.is_dormant ? " · Dormant" : ""}</span>
           </label>
         ))}
-        <label style={{display:"block",fontSize:12,color:"#aab7c8",marginTop:14}}>Audit reason</label>
-        <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={3} style={{width:"100%",marginTop:6,padding:10,borderRadius:7,background:"#07172b",color:"#e5e7eb",border:"1px solid #39516f"}} />
+        <label style={{display:"block",fontSize:12,color:"var(--nlc-color-text-subtle)",marginTop:14}}>Audit reason</label>
+        <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={3} style={{width:"100%",marginTop:6,padding:10,borderRadius:7,background:"var(--nlc-color-navy-950)",color:"var(--nlc-color-border)",border:"1px solid var(--nlc-color-navy-700)"}} />
       </section>
 
-      <section style={{background:"#10243d",border:"1px solid #29415f",borderRadius:12,padding:20,marginBottom:20}}>
+      <section style={{background:"var(--nlc-color-navy-900)",border:"1px solid var(--nlc-color-navy-700)",borderRadius:12,padding:20,marginBottom:20}}>
         <h2 style={{fontSize:17,fontWeight:650,marginBottom:8}}>Evaluation workflow</h2>
-        <p style={{fontSize:12,color:"#aab7c8",lineHeight:1.6}}>The backend processes active company records independently. A PDF is eligible only when the latest run is COMPLETED, has a score hash and current engine/spec versions, and its score reconciles with the company state.</p>
-        <button type="button" disabled={loading} onClick={() => void runPortfolio()} style={{marginTop:14,padding:"11px 18px",borderRadius:8,background:loading?"#46566b":"#C9A84C",color:"#07172b",fontWeight:700,border:0,cursor:loading?"wait":"pointer"}}>
+        <p style={{fontSize:12,color:"var(--nlc-color-text-subtle)",lineHeight:1.6}}>The backend processes active company records independently. A PDF is eligible only when the latest run is COMPLETED, has a score hash and current engine/spec versions, and its score reconciles with the company state.</p>
+        <button type="button" disabled={loading} onClick={() => void runPortfolio()} style={{marginTop:14,padding:"11px 18px",borderRadius:8,background:loading?"var(--nlc-color-text-muted)":"var(--nlc-color-gold-500)",color:"var(--nlc-color-navy-950)",fontWeight:700,border:0,cursor:loading?"wait":"pointer"}}>
           {loading ? "Processing portfolio…" : "Reactivate selected & evaluate all active companies"}
         </button>
-        {loading && <div role="status" style={{marginTop:14,color:"#e2c46a",fontSize:13}}>{stage === "reactivating" ? "Writing audited reactivation events…" : `Evaluating companies and validating authoritative runs… ${progress.done}/${progress.total}`} This operation is in progress; keep this page open.
-          {stage === "evaluating" && <div style={{height:7,background:"#29415f",borderRadius:8,marginTop:9,overflow:"hidden"}}><div style={{height:"100%",width:progress.total ? `${(progress.done/progress.total)*100}%` : "0%",background:"#C9A84C",transition:"width .2s"}} /></div>}
+        {loading && <div role="status" style={{marginTop:14,color:"var(--nlc-color-gold-300)",fontSize:13}}>{stage === "reactivating" ? "Writing audited reactivation events…" : `Evaluating companies and validating authoritative runs… ${progress.done}/${progress.total}`} This operation is in progress; keep this page open.
+          {stage === "evaluating" && <div style={{height:7,background:"var(--nlc-color-navy-700)",borderRadius:8,marginTop:9,overflow:"hidden"}}><div style={{height:"100%",width:progress.total ? `${(progress.done/progress.total)*100}%` : "0%",background:"var(--nlc-color-gold-500)",transition:"width .2s"}} /></div>}
         </div>}
       </section>
 
-      {error && <div role="alert" style={{padding:12,background:"#421f2a",border:"1px solid #9f3d4c",borderRadius:8,marginBottom:16}}>{error}</div>}
+      {error && <div role="alert" style={{padding:12,background:"var(--nlc-color-danger-deep-bg)",border:"1px solid var(--nlc-color-danger-strong)",borderRadius:8,marginBottom:16}}>{error}</div>}
       {summary && <section style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))",gap:10,marginBottom:18}}>
         {[
           ["Processed",summary.total],["Validated",summary.validated],["Not released",summary.not_released],["Failed",summary.failed],["PDF eligible",summary.pdf_eligible],
-        ].map(([label,value]) => <div key={String(label)} style={{background:"#10243d",border:"1px solid #29415f",borderRadius:9,padding:14}}><div style={{fontSize:11,color:"#9ca3af"}}>{label}</div><strong style={{fontSize:24}}>{value}</strong></div>)}
+        ].map(([label,value]) => <div key={String(label)} style={{background:"var(--nlc-color-navy-900)",border:"1px solid var(--nlc-color-navy-700)",borderRadius:9,padding:14}}><div style={{fontSize:11,color:"var(--nlc-color-text-subtle)"}}>{label}</div><strong style={{fontSize:24}}>{value}</strong></div>)}
       </section>}
 
-      {outcomes.length > 0 && <section style={{background:"#10243d",border:"1px solid #29415f",borderRadius:12,padding:20}}>
+      {outcomes.length > 0 && <section style={{background:"var(--nlc-color-navy-900)",border:"1px solid var(--nlc-color-navy-700)",borderRadius:12,padding:20}}>
         <h2 style={{fontSize:17,fontWeight:650,marginBottom:12}}>Company-by-company outcomes</h2>
-        {outcomes.map((row) => <div key={row.company_id} style={{display:"flex",gap:12,alignItems:"center",padding:"12px 0",borderTop:"1px solid #29415f",flexWrap:"wrap"}}>
+        {outcomes.map((row) => <div key={row.company_id} style={{display:"flex",gap:12,alignItems:"center",padding:"12px 0",borderTop:"1px solid var(--nlc-color-navy-700)",flexWrap:"wrap"}}>
           <div style={{flex:1,minWidth:220}}>
             <strong>{row.company_name}</strong>
-            <div style={{fontSize:11,color:"#9ca3af",marginTop:3}}>{row.status} · {row.engine_version || "No engine"} · {row.scoring_spec_version || "No spec"}</div>
-            {row.problems?.length ? <div style={{fontSize:11,color:"#fca5a5"}}>{row.problems.join(", ")}</div> : null}
-            {row.error ? <div style={{fontSize:11,color:"#fca5a5"}}>{row.error}</div> : null}
-            {row.score_hash && <div style={{fontSize:10,color:"#7f91a8",fontFamily:"monospace"}}>Hash: {row.score_hash.slice(0,18)}… · Run {row.evaluation_run_id}</div>}
+            <div style={{fontSize:11,color:"var(--nlc-color-text-subtle)",marginTop:3}}>{row.status} · {row.engine_version || "No engine"} · {row.scoring_spec_version || "No spec"}</div>
+            {row.problems?.length ? <div style={{fontSize:11,color:"var(--nlc-color-danger-soft)"}}>{row.problems.join(", ")}</div> : null}
+            {row.error ? <div style={{fontSize:11,color:"var(--nlc-color-danger-soft)"}}>{row.error}</div> : null}
+            {row.score_hash && <div style={{fontSize:10,color:"var(--nlc-color-text-subtle)",fontFamily:"monospace"}}>Hash: {row.score_hash.slice(0,18)}… · Run {row.evaluation_run_id}</div>}
           </div>
-          <span style={{fontSize:12,color:row.pdf_eligible?"#86efac":"#fbbf24"}}>{row.pdf_eligible ? "Reconciled" : "PDF withheld"}</span>
-          <button type="button" disabled={!row.pdf_eligible || pdfBusy===row.company_id} onClick={() => void downloadPdf(row)} style={{padding:"8px 12px",borderRadius:7,border:"1px solid #53677f",background:"transparent",color:row.pdf_eligible?"#e5e7eb":"#718096",cursor:row.pdf_eligible?"pointer":"not-allowed"}}>{pdfBusy===row.company_id?"Preparing…":"Download PDF"}</button>
+          <span style={{fontSize:12,color:row.pdf_eligible?"var(--nlc-color-success-soft)":"var(--nlc-color-warning)"}}>{row.pdf_eligible ? "Reconciled" : "PDF withheld"}</span>
+          <button type="button" disabled={!row.pdf_eligible || pdfBusy===row.company_id} onClick={() => void downloadPdf(row)} style={{padding:"8px 12px",borderRadius:7,border:"1px solid var(--nlc-color-text-muted)",background:"transparent",color:row.pdf_eligible?"var(--nlc-color-border)":"var(--nlc-color-text-subtle)",cursor:row.pdf_eligible?"pointer":"not-allowed"}}>{pdfBusy===row.company_id?"Preparing…":"Download PDF"}</button>
         </div>)}
       </section>}
-      <p style={{fontSize:11,color:"#9ca3af",marginTop:18,lineHeight:1.6}}>PDFs remain unsigned and for counsel review only. Product scoring release is not independent legal verification, legal advice or certification. Not every company is guaranteed to produce a releasable score.</p>
+      <p style={{fontSize:11,color:"var(--nlc-color-text-subtle)",marginTop:18,lineHeight:1.6}}>PDFs remain unsigned and for counsel review only. Product scoring release is not independent legal verification, legal advice or certification. Not every company is guaranteed to produce a releasable score.</p>
     </div>
   );
 }

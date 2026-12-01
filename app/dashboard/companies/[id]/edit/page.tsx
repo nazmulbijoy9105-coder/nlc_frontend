@@ -56,13 +56,13 @@ export default function EditCompanyPage() {
   };
 
   if(!roleLoaded)return <div role="status" style={{padding:40}}>Checking access…</div>;
-  if(!authorised)return <div role="alert" style={{padding:48,color:"#B91C1C"}}>Access denied — company editing is restricted to authorised staff.</div>;
+  if(!authorised)return <div role="alert" style={{padding:48,color:"var(--nlc-color-danger)"}}>Access denied — company editing is restricted to authorised staff.</div>;
   if(loading)return <div role="status" style={{padding:40,textAlign:"center"}}>Loading company…</div>;
 
   return <div style={{maxWidth:680,margin:"0 auto",padding:32}}>
     <h1 className="font-garamond" style={{fontSize:24,marginBottom:8}}>Edit Company</h1>
     <p style={{fontSize:12,color:"var(--text3)",marginBottom:20}}>Only fields supported by the current company-update API are editable here. Blank financial-year or service-tier values are omitted because this API does not currently support clearing those fields.</p>
-    {error&&<div role="alert" style={{color:"#e07070",padding:12,marginBottom:16,borderRadius:4,background:"rgba(224,112,112,0.1)"}}>{error}</div>}
+    {error&&<div role="alert" style={{color:"var(--nlc-color-danger-soft)",padding:12,marginBottom:16,borderRadius:4,background:"rgba(224,112,112,0.1)"}}>{error}</div>}
     <form onSubmit={submit} className="nlc-card" style={{display:"grid",gap:16}}>
       <label style={{display:"grid",gap:5,fontSize:12}}>Company name
         <input className="nlc-input" value={form.company_name} onChange={e=>setForm({...form,company_name:e.target.value})} required minLength={2} maxLength={255}/>

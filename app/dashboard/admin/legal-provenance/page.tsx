@@ -226,7 +226,7 @@ export default function LegalProvenanceAdminPage() {
         </p>
       </header>
 
-      <div role="note" style={{ padding: 13, marginBottom: 16, border: "1px solid #D6B66A55", borderLeft: "3px solid #C9A84C", borderRadius: 7, background: "#C9A84C10", color: "var(--text2)", fontSize: 12, lineHeight: 1.6 }}>
+      <div role="note" style={{ padding: 13, marginBottom: 16, border: "1px solid var(--nlc-color-gold-border-soft)", borderLeft: "3px solid var(--nlc-color-gold-500)", borderRadius: 7, background: "var(--nlc-color-gold-500)10", color: "var(--text2)", fontSize: 12, lineHeight: 1.6 }}>
         **Product-owner approval releases product operations only.** It does not set the separate legal-verification field to VERIFIED. Source URLs registered here are references; this screen does not fetch or archive bytes. Do not claim an immutable source artifact unless the artifact capture pipeline has verified its bytes.
       </div>
       {error && <div role="alert" className="nlc-card" style={{ marginBottom: 12, color: "var(--red)" }}>{error}</div>}
