@@ -81,7 +81,7 @@ export default function VerifyPage() {
         </div>
 
         {error && (
-          <div style={{ background: 'var(--red-bg)', border: '1px solid rgba(160,48,48,.3)', color: '#e07070', padding: '10px 14px', fontSize: 12, marginBottom: 16 }}>
+          <div style={{ background: 'var(--red-bg)', border: '1px solid rgba(160,48,48,.3)', color: 'var(--nlc-color-danger-soft)', padding: '10px 14px', fontSize: 12, marginBottom: 16 }}>
             {error}
           </div>
         )}
