@@ -105,7 +105,7 @@ export default function LegalBasisPage() {
         </p>
       </header>
 
-      <div role="note" style={{ padding: 14, marginBottom: 18, border: "1px solid #D6B66A55", borderLeft: "3px solid #C9A84C", borderRadius: 8, background: "#C9A84C10", color: "var(--text2)", fontSize: 12, lineHeight: 1.6 }}>
+      <div role="note" style={{ padding: 14, marginBottom: 18, border: "1px solid var(--nlc-color-gold-border-soft)", borderLeft: "3px solid var(--nlc-color-gold-500)", borderRadius: 8, background: "var(--nlc-color-gold-500)10", color: "var(--text2)", fontSize: 12, lineHeight: 1.6 }}>
         **Important:** NLC&apos;s compliance score is a product risk indicator, not legal advice or a legal certification. Product-owner release and independent legal verification are separate records. A PENDING legal-verification status does not erase a product-owner scoring decision.
       </div>
 
@@ -132,9 +132,9 @@ export default function LegalBasisPage() {
                   onClick={() => setSelectedRuleId(rule.rule_id)}
                   aria-pressed={active}
                   style={{
-                    textAlign: "left", border: active ? "1px solid #C9A84C" : "1px solid var(--border)",
+                    textAlign: "left", border: active ? "1px solid var(--nlc-color-gold-500)" : "1px solid var(--border)",
                     borderRadius: 7, padding: "10px 11px", cursor: "pointer",
-                    background: active ? "#C9A84C16" : "transparent", color: "var(--text)",
+                    background: active ? "var(--nlc-color-gold-500)16" : "transparent", color: "var(--text)",
                   }}
                 >
                   <span className="font-mono" style={{ color: "var(--teal)", fontSize: 10, fontWeight: 700 }}>{rule.rule_id}</span>
