@@ -56,11 +56,11 @@ export default function AdminPage() {
   };
 
   if (!roleLoaded) return <div role="status" style={{padding:40}}>Checking access…</div>;
-  if (!allowed) return <div role="alert" style={{padding:60,textAlign:"center",color:"#B91C1C"}}>Access denied — user management is restricted to authorised administrators.</div>;
+  if (!allowed) return <div role="alert" style={{padding:60,textAlign:"center",color:"var(--nlc-color-danger)"}}>Access denied — user management is restricted to authorised administrators.</div>;
 
   return <div style={{padding:24}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:20}}>
-      <div className="font-garamond" style={{fontSize:22,color:"#f4f1ea"}}>User Management</div>
+      <div className="font-garamond" style={{fontSize:22,color:"var(--nlc-color-text-inverse)"}}>User Management</div>
       <button type="button" className="nlc-btn-gold" style={{width:"auto",padding:"8px 20px"}} onClick={()=>setShowCreate(value=>!value)}>{showCreate?"Close":"＋ Add User"}</button>
     </div>
     {error&&<div role="alert" className="nlc-card" style={{marginBottom:16,color:"#FCA5A5"}}>{error}</div>}
@@ -90,10 +90,10 @@ export default function AdminPage() {
       <div className="sec-lbl gold">Users ({users.length})</div>
       <div style={{overflowX:"auto"}}><table className="nlc-table">
         <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
-        <tbody>{users.length===0?<tr><td colSpan={4} style={{textAlign:"center",padding:30,color:"#9CA3AF"}}>No users found.</td></tr>:users.map(row=>(
+        <tbody>{users.length===0?<tr><td colSpan={4} style={{textAlign:"center",padding:30,color:"var(--nlc-color-text-subtle)"}}>No users found.</td></tr>:users.map(row=>(
           <tr key={row.id}>
-            <td style={{fontWeight:600,color:"#07172B"}}>{row.full_name}</td>
-            <td style={{color:"#4B5563"}}>{row.email}</td>
+            <td style={{fontWeight:600,color:"var(--nlc-color-navy-950)"}}>{row.full_name}</td>
+            <td style={{color:"var(--nlc-color-text-muted)"}}>{row.email}</td>
             <td><span className="badge badge-neutral">{row.role}</span></td>
             <td>{row.is_active?<span className="badge badge-green">Active</span>:<span className="badge badge-red">Inactive</span>}</td>
           </tr>
