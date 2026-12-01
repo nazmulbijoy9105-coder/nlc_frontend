@@ -41,7 +41,7 @@ export function BandBadge({ band }: { band: string }) {
 }
 
 export function ScoreBar({ score, band }: { score: number | null; band: string }) {
-  const fill = band === 'GREEN' ? 'var(--nlc-color-success)' : band === 'YELLOW' ? 'var(--nlc-color-warning)' : band === 'NOT_EVALUATED' ? '#8793A2' : 'var(--nlc-color-danger)'
+  const fill = band === 'GREEN' ? 'var(--nlc-color-success)' : band === 'YELLOW' ? 'var(--nlc-color-warning)' : band === 'NOT_EVALUATED' ? 'var(--nlc-color-text-subtle)' : 'var(--nlc-color-danger)'
   const text = band === 'GREEN' ? 'var(--nlc-color-success)' : band === 'YELLOW' ? 'var(--nlc-color-warning)' : band === 'NOT_EVALUATED' ? 'var(--nlc-color-text-muted)' : 'var(--nlc-color-danger)'
   return (
     <div className="nlc-score-bar">
