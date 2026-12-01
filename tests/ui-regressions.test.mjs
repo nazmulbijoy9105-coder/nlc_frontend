@@ -76,7 +76,7 @@ test("application route colours use the canonical semantic palette", () => {
     "app/dashboard/admin/portfolio-compliance/page.tsx"
   ];
   for (const route of routes) {
-    assert.doesNotMatch(read(route), /#[0-9a-fA-F]{3,8}\\b/, "raw colour literal remains in " + route);
+    assert.doesNotMatch(read(route), /#[0-9a-fA-F]{3,8}\b/, "raw colour literal remains in " + route);
   }
 });
 
@@ -84,8 +84,8 @@ test("global and shared workspace styles consume semantic tokens", () => {
   const globalStyles = read("app/globals.css");
   const systemStyles = read("app/design-system.css");
   const shared = read("components/ui.tsx");
-  assert.doesNotMatch(globalStyles, /#[0-9a-fA-F]{3,8}\\b/);
-  assert.doesNotMatch(systemStyles.slice(systemStyles.indexOf(".nlc-app-shell")), /#[0-9a-fA-F]{3,8}\\b/);
-  assert.match(shared, /var\\(--nlc-color-success\\)/);
-  assert.match(shared, /var\\(--nlc-color-text-subtle\\)/);
+  assert.doesNotMatch(globalStyles, /#[0-9a-fA-F]{3,8}\b/);
+  assert.doesNotMatch(systemStyles.slice(systemStyles.indexOf(".nlc-app-shell")), /#[0-9a-fA-F]{3,8}\b/);
+  assert.match(shared, /var\(--nlc-color-success\)/);
+  assert.match(shared, /var\(--nlc-color-text-subtle\)/);
 });
