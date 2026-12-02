@@ -71,6 +71,17 @@ jobs:
           const directBody = await direct.json();
           assert.equal(directBody.status, "alive", "deployed backend liveness contract");
 
+          // Liveness alone does not prove that production DB and Redis are reachable.
+          const readinessPath = "/api/v1/health/ready";
+          const readyResponse = await requestWithRetry(backend + readinessPath, {
+            headers: { Accept: "application/json" },
+          });
+          const readyBody = await readyResponse.json();
+          assert.equal(readyBody.ready, true, "production DB and Redis readiness");
+          assert.equal(readyBody.database, "ok", "production database connectivity");
+          assert.ok(["ok", "degraded"].includes(readyBody.redis),
+            "production Redis must be reachable");
+
           const preflight = await requestWithRetry(backend + healthPath, {
             method: "OPTIONS",
             headers: {
@@ -92,5 +103,13 @@ jobs:
           assert.equal(proxyBody.status, "alive",
             "deployed frontend proxy must reach the deployed backend");
 
-          console.log("PASS: deployed backend liveness, frontend-origin CORS, and deployed frontend API proxy");
+          const proxiedReady = await requestWithRetry(
+            frontend + "/api/backend" + readinessPath,
+            { headers: { Accept: "application/json" } },
+          );
+          const proxiedReadyBody = await proxiedReady.json();
+          assert.equal(proxiedReadyBody.ready, true,
+            "deployed frontend proxy must preserve backend DB/Redis readiness");
+
+          console.log("PASS: deployed backend liveness/readiness, DB+Redis connectivity, CORS, and frontend API proxy");
           NODE
