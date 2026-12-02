@@ -10,7 +10,7 @@ test("login validation and signup navigation work in the deployed app", async ({
   await expect(page.getByText("Please enter email and password.")).toBeVisible();
 
   await page.getByRole("button", { name: /Don't have an account\? Sign up/ }).click();
-  await expect(page.getByText("Create Account")).toBeVisible();
+  await expect(page.locator(".nlc-signup-card .font-garamond").filter({ hasText: "Create Account" })).toBeVisible();
   await page.getByRole("button", { name: "Back to Login" }).click();
   await expect(page.getByText("Secure Login")).toBeVisible();
 });
@@ -46,7 +46,7 @@ test("login layout stacks without horizontal overflow at mobile width", async ({
 test("signup card fits the mobile viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/signup");
-  await expect(page.getByText("Create Account")).toBeVisible();
+  await expect(page.locator(".nlc-signup-card .font-garamond").filter({ hasText: "Create Account" })).toBeVisible();
 
   const metrics = await page.evaluate(() => ({
     viewport: window.innerWidth,
