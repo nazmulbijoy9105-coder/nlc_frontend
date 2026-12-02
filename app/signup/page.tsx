@@ -28,8 +28,8 @@ export default function SignupPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--navy)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-      <div className="nlc-card" style={{ width: 420, padding: 36 }}>
+    <div className="nlc-signup-shell" style={{ minHeight: '100vh', background: 'var(--navy)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+      <div className="nlc-card nlc-signup-card" style={{ width: '100%', maxWidth: 420, padding: 36 }}>
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
           <div className="font-garamond" style={{ fontSize: 22, color: 'var(--navy)', marginBottom: 6 }}>Create Account</div>
           <div style={{ fontSize: 12, color: 'var(--text3)' }}>Register a new account</div>
