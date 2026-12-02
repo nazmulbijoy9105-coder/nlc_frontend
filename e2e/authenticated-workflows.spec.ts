@@ -107,4 +107,8 @@ test("client can open the company list but cannot access staff company creation"
   expect(requestedPaths).not.toContain("/api/v1/admin/dashboard");
   expect(requestedPaths).not.toContain("/api/v1/companies/dashboard/kpis");
   expect(requestedPaths).not.toContain("/api/v1/companies/dashboard/deadlines");
+
+  // A hidden button is not an access control: verify direct navigation is guarded too.
+  await page.goto("/dashboard/companies/new");
+  await expect(page.getByRole("alert")).toContainText("Access denied — company creation is restricted to authorised staff.");
 });
