@@ -27,20 +27,8 @@ jobs:
           npm install --no-save --package-lock=false @playwright/test@1.56.1
           npx playwright install --with-deps chromium
 
-      - name: Wait for the Vercel deployment and run browser E2E
-        env:
-          NLC_E2E_BASE_URL: ${{ github.event_name == 'pull_request' && 'https://nlc-frontend-git-fix-88f72f-md-nazmul-islams-projects-a30bac60.vercel.app' || 'https://nlc-frontend.vercel.app' }}
-        run: |
-          ready=0
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent --show-error "$NLC_E2E_BASE_URL/" >/dev/null; then
-              ready=1
-              break
-            fi
-            sleep 5
-          done
-          test "$ready" = "1"
-          npx playwright test
+      - name: Run browser E2E against the built production app
+        run: npx playwright test
 
       # Exercise the deployed frontend's same-origin API proxy and the live
       # backend's browser CORS contract. This is separate from local build tests.
