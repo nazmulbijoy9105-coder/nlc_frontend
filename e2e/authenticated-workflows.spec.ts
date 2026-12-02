@@ -110,5 +110,5 @@ test("client can open the company list but cannot access staff company creation"
 
   // A hidden button is not an access control: verify direct navigation is guarded too.
   await page.goto("/dashboard/companies/new");
-  await expect(page.getByRole("alert")).toContainText("Access denied — company creation is restricted to authorised staff.");
+  await expect(page.locator('[role="alert"]').filter({ hasText: "Access denied — company creation is restricted to authorised staff." }).first()).toBeVisible();
 });
