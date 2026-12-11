@@ -27,7 +27,7 @@ export interface User {
 
 export interface InformationalFlag {
   rule_id: string
-  scope: 'OUT_OF_SCOPE' | 'PARTIAL'
+  scope: 'PARTIAL' | 'OUT_OF_SCOPE'
   evaluation_state: string
   reason?: string | null
   description?: string | null
