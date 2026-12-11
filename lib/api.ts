@@ -86,6 +86,8 @@ export const companiesApi = {
       risk_band: string;
       score_withheld_reason: string | null;
       engine_version: string;
+      rule_registry_hash: string | null;
+      deadline_table_hash: string | null;
       rule_catalogue_count: number | null;
       catalogue_count_matches_canonical: boolean;
       rule_outcomes_count: number | null;
