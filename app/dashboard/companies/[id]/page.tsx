@@ -268,7 +268,7 @@ export default function CompanyProfilePage() {
           {informationalFlags.length > 0 && (
             <div className="nlc-card" style={{marginBottom:14}}>
               <div className="sec-lbl">Informational Flags ({informationalFlags.length})</div>
-              <div style={{fontSize:11,color:'var(--text3)',lineHeight:1.5,marginBottom:10}}>
+              <div style={{fontSize:11,color:'var(--text2)',lineHeight:1.5,marginBottom:10}}>
                 These rule outcomes are retained for information only. They are excluded from the RJSC score, risk band and rescue triggers.
               </div>
               <div style={{display:'flex',flexDirection:'column',gap:8}}>
@@ -276,9 +276,9 @@ export default function CompanyProfilePage() {
                   <div key={item.rule_id} style={{padding:'10px 12px',background:'var(--surface)',borderRadius:6,border:'1px solid var(--border)'}}>
                     <div style={{display:'flex',justifyContent:'space-between',gap:10,alignItems:'center'}}>
                       <strong style={{fontSize:12,color:'var(--navy)'}}>{item.rule_id}</strong>
-                      <span style={{fontSize:9,fontWeight:700,color:'var(--text3)',letterSpacing:'.05em'}}>INFORMATION ONLY</span>
+                      <span style={{fontSize:9,fontWeight:700,color:'var(--text3)',letterSpacing:'.05em'}}>{item.scope.replaceAll('_',' ')} · INFORMATION ONLY</span>
                     </div>
-                    <div style={{fontSize:10,color:'var(--text3)',marginTop:4}}>
+                    <div style={{fontSize:10,color:'var(--text2)',marginTop:4}}>
                       {(item.evaluation_state || 'UNKNOWN').replaceAll('_',' ')}
                       {item.reason ? ` • ${item.reason}` : ''}
                     </div>
