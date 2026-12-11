@@ -1,3 +1,20 @@
+export interface InformationalFlagApiResponse {
+  rule_id: string;
+  scope: "OUT_OF_SCOPE";
+  evaluation_state: string;
+  reason?: string | null;
+  description?: string | null;
+}
+
+export interface ComplianceSummaryApiResponse {
+  company_id: string;
+  company_name: string;
+  current_score: number | null;
+  risk_band: string | null;
+  evaluation_status: string;
+  informational_flags: InformationalFlagApiResponse[];
+}
+
 /** API contracts mirrored from the backend Pydantic response/request models.
  * Keep these wire-format names in snake_case; dates are ISO-8601 strings.
  */
