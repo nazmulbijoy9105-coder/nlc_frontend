@@ -1,6 +1,6 @@
 export interface InformationalFlagApiResponse {
   rule_id: string;
-  scope: "OUT_OF_SCOPE";
+  scope: "PARTIAL" | "OUT_OF_SCOPE";
   evaluation_state: string;
   reason?: string | null;
   description?: string | null;
