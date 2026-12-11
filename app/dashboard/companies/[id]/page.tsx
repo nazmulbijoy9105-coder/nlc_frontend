@@ -142,6 +142,9 @@ export default function CompanyProfilePage() {
   const blackFlags = flags.filter((f:any) => f.severity === 'BLACK')
   const redFlags = flags.filter((f:any) => f.severity === 'RED')
   const yellowFlags = flags.filter((f:any) => f.severity === 'YELLOW')
+  const informationalFlags = Array.isArray(compliance?.informational_flags)
+    ? compliance.informational_flags
+    : []
   const rescueSteps = rescuePlan?.steps || []
   const releasedScoreHistory = scoreHistory.filter((entry: any) =>
     (entry.evaluation_status === 'COMPLETED' || entry.evaluation_status === 'EVALUATED')
@@ -260,6 +263,31 @@ export default function CompanyProfilePage() {
               </div>
             )}
           </div>
+
+          {/* Out-of-scope and partial rules are visible but never contribute to the RJSC score. */}
+          {informationalFlags.length > 0 && (
+            <div className="nlc-card" style={{marginBottom:14}}>
+              <div className="sec-lbl">Informational Flags ({informationalFlags.length})</div>
+              <div style={{fontSize:11,color:'var(--text3)',lineHeight:1.5,marginBottom:10}}>
+                These rule outcomes are retained for information only. They are excluded from the RJSC score, risk band and rescue triggers.
+              </div>
+              <div style={{display:'flex',flexDirection:'column',gap:8}}>
+                {informationalFlags.map((item:any) => (
+                  <div key={item.rule_id} style={{padding:'10px 12px',background:'var(--surface)',borderRadius:6,border:'1px solid var(--border)'}}>
+                    <div style={{display:'flex',justifyContent:'space-between',gap:10,alignItems:'center'}}>
+                      <strong style={{fontSize:12,color:'var(--navy)'}}>{item.rule_id}</strong>
+                      <span style={{fontSize:9,fontWeight:700,color:'var(--text3)',letterSpacing:'.05em'}}>INFORMATION ONLY</span>
+                    </div>
+                    <div style={{fontSize:10,color:'var(--text3)',marginTop:4}}>
+                      {(item.evaluation_state || 'UNKNOWN').replaceAll('_',' ')}
+                      {item.reason ? ` • ${item.reason}` : ''}
+                    </div>
+                    {item.description && <div style={{fontSize:11,color:'var(--text2)',marginTop:5}}>{item.description}</div>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Rescue Plan */}
           {rescuePlan && rescueSteps.length > 0 && (
