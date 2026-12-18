@@ -360,3 +360,32 @@ html, body {
   .nlc-dashboard-due { white-space:normal; }
 }
 @media (max-width: 390px) { .nlc-dashboard-metrics { grid-template-columns:1fr; } .nlc-dashboard-metric { min-height:108px; } }
+
+
+/* Login and signup layouts: stack cleanly on tablet and mobile. */
+.nlc-login-shell { width: 100%; min-width: 0; }
+.nlc-login-layout { width: 100%; min-width: 0; }
+.nlc-login-brand-panel { flex: 0 0 48%; min-width: 0; }
+.nlc-login-form-panel { min-width: 0; }
+.nlc-login-form-stack { width: 100%; max-width: 400px; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+.nlc-login-card { width: 100%; max-width: 400px; }
+.nlc-login-signup { width: 100%; text-align: center; }
+.nlc-signup-shell { width: 100%; min-width: 0; }
+.nlc-signup-card { width: 100%; max-width: 420px; }
+
+@media (max-width: 767px) {
+  .nlc-login-layout { flex-direction: column; }
+  .nlc-login-brand-panel { width: 100% !important; flex: 0 0 auto; padding: 32px 24px !important; }
+  .nlc-login-brand-panel > div:first-child { margin-bottom: 24px !important; }
+  .nlc-login-brand-panel > div:nth-child(3) { margin-top: 24px !important; }
+  .nlc-login-form-panel { width: 100%; flex: 1 1 auto; border-left: 0 !important; border-top: 1px solid rgba(255,255,255,.06); padding: 24px 16px !important; }
+  .nlc-login-card { padding: 24px !important; }
+  .nlc-signup-shell { padding: 16px !important; }
+  .nlc-signup-card { padding: 24px !important; }
+}
+
+@media (max-width: 390px) {
+  .nlc-login-brand-panel { padding: 24px 16px !important; }
+  .nlc-login-form-panel { padding: 16px 12px !important; }
+  .nlc-login-card, .nlc-signup-card { padding: 20px !important; }
+}

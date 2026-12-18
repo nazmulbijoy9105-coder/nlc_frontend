@@ -34,11 +34,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--navy)', display: 'flex', flexDirection: 'column' }}>
+    <div className="nlc-login-shell" style={{ minHeight: '100vh', background: 'var(--navy)', display: 'flex', flexDirection: 'column' }}>
       <div style={{ height: 3, background: 'linear-gradient(90deg, transparent, var(--gold), var(--gold-2), var(--gold), transparent)' }} />
-      <div style={{ flex: 1, display: 'flex', minHeight: 'calc(100vh - 3px)' }}>
+      <div className="nlc-login-layout" style={{ flex: 1, display: 'flex', minHeight: 'calc(100vh - 3px)' }}>
         {/* Left panel */}
-        <div style={{ width: '48%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '64px 72px', position: 'relative', overflow: 'hidden' }}>
+        <div className="nlc-login-brand-panel" style={{ width: '48%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '64px 72px', position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: -80, right: -80, width: 320, height: 320, borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,168,76,.06) 0%, transparent 70%)' }} />
           <div style={{ marginBottom: 52 }}>
             <div className="font-garamond" style={{ fontSize: 38, color: 'var(--gold)', lineHeight: 1.1, letterSpacing: '.01em' }}>
@@ -64,8 +64,9 @@ export default function LoginPage() {
           </div>
         </div>
         {/* Right panel — login form */}
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40, background: 'rgba(255,255,255,.02)', borderLeft: '1px solid rgba(255,255,255,.06)' }}>
-          <div className="nlc-card" style={{ width: 400, padding: 36 }}>
+        <div className="nlc-login-form-panel" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40, background: 'rgba(255,255,255,.02)', borderLeft: '1px solid rgba(255,255,255,.06)' }}>
+          <div className="nlc-login-form-stack">
+          <div className="nlc-card nlc-login-card" style={{ width: '100%', maxWidth: 400, padding: 36 }}>
             <div style={{ marginBottom: 26 }}>
               <div className="font-garamond" style={{ fontSize: 22, color: 'var(--navy)', marginBottom: 6 }}>Secure Login</div>
               <div style={{ fontSize: 12, color: 'var(--text3)' }}>Enter your credentials to continue</div>
@@ -97,10 +98,11 @@ export default function LoginPage() {
               <span className="badge-pill badge-neutral">Client View</span>
             </div>
           </div>
-          <div style={{textAlign:'center',marginTop:16}}>
+          <div className="nlc-login-signup" style={{textAlign:'center',marginTop:0}}>
             <button onClick={()=>router.push('/signup')} style={{background:'transparent',border:'none',color:'var(--text3)',fontSize:12,cursor:'pointer'}}>
               Don&apos;t have an account? Sign up
             </button>
+          </div>
           </div>
         </div>
       </div>

@@ -5,10 +5,11 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,37 +17,18 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - name: Report npm audit findings without hiding build/test results
-        run: |
-          npm audit --json > /tmp/nlc-npm-audit.json || true
-          node --input-type=module <<'NODE'
-          import fs from "node:fs";
-
-          const report = JSON.parse(fs.readFileSync("/tmp/nlc-npm-audit.json", "utf8"));
-          const metadata = report.metadata?.vulnerabilities;
-          if (!metadata) {
-            console.log("npm audit did not return vulnerability metadata:", report.error || "unknown response");
-            process.exit(0);
-          }
-          console.log("NPM AUDIT COUNTS:", JSON.stringify(metadata));
-          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
-            const via = (item.via || [])
-              .map((entry) => typeof entry === "string" ? entry : entry.name || entry.title)
-              .filter(Boolean);
-            console.log(JSON.stringify({
-              package: name,
-              severity: item.severity,
-              direct: item.isDirect,
-              range: item.range,
-              fixAvailable: item.fixAvailable,
-              via,
-            }));
-          }
-          NODE
       - run: npm run test:contracts
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm run build
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save @playwright/test@1.56.1
+          npx playwright install --with-deps chromium
+
+      - name: Run browser E2E against the built production app
+        run: npx playwright test
 
       # Exercise the deployed frontend's same-origin API proxy and the live
       # backend's browser CORS contract. This is separate from local build tests.
@@ -65,17 +47,22 @@ jobs:
 
           async function requestWithRetry(url, init = {}) {
             let lastError;
-            for (let attempt = 1; attempt <= 5; attempt += 1) {
+            for (let attempt = 1; attempt <= 2; attempt += 1) {
               try {
-                const response = await fetch(url, { ...init, signal: AbortSignal.timeout(20000) });
+                const response = await fetch(url, { ...init, signal: AbortSignal.timeout(12000) });
                 if (response.ok) return response;
                 lastError = new Error(`${url} returned HTTP ${response.status}`);
               } catch (error) {
                 lastError = error;
               }
-              if (attempt < 5) await new Promise((resolve) => setTimeout(resolve, attempt * 5000));
+              if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 3000));
             }
-            throw lastError;
+            const detail = lastError instanceof Error ? lastError.message : String(lastError);
+            throw new Error(
+              `Live backend smoke test could not reach ${url} after two 12-second attempts. ` +
+              `Check Render startup and database availability. Last error: ${detail}`,
+              { cause: lastError },
+            );
           }
 
           const direct = await requestWithRetry(backend + healthPath, {
@@ -83,6 +70,17 @@ jobs:
           });
           const directBody = await direct.json();
           assert.equal(directBody.status, "alive", "deployed backend liveness contract");
+
+          // Liveness alone does not prove that production DB and Redis are reachable.
+          const readinessPath = "/api/v1/health/ready";
+          const readyResponse = await requestWithRetry(backend + readinessPath, {
+            headers: { Accept: "application/json" },
+          });
+          const readyBody = await readyResponse.json();
+          assert.equal(readyBody.ready, true, "production DB and Redis readiness");
+          assert.equal(readyBody.database, "ok", "production database connectivity");
+          assert.ok(["ok", "degraded"].includes(readyBody.redis),
+            "production Redis must be reachable");
 
           const preflight = await requestWithRetry(backend + healthPath, {
             method: "OPTIONS",
@@ -105,5 +103,13 @@ jobs:
           assert.equal(proxyBody.status, "alive",
             "deployed frontend proxy must reach the deployed backend");
 
-          console.log("PASS: deployed backend liveness, frontend-origin CORS, and deployed frontend API proxy");
+          const proxiedReady = await requestWithRetry(
+            frontend + "/api/backend" + readinessPath,
+            { headers: { Accept: "application/json" } },
+          );
+          const proxiedReadyBody = await proxiedReady.json();
+          assert.equal(proxiedReadyBody.ready, true,
+            "deployed frontend proxy must preserve backend DB/Redis readiness");
+
+          console.log("PASS: deployed backend liveness/readiness, DB+Redis connectivity, CORS, and frontend API proxy");
           NODE

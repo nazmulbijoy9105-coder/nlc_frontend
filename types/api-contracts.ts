@@ -12,7 +12,7 @@ export interface CompanyApiResponse {
   last_evaluated_at: string | null;
   director_count: number;
   violation_count: number;
-  company_type: string | null;
+  company_type: "PRIVATE_LIMITED";
   company_status: string | null;
   financial_year_end: string | null;
   registered_address: string | null;
@@ -41,7 +41,7 @@ export interface CompanyCreateRequest {
   registration_number: string;
   incorporation_date: string;
   registered_address: string;
-  company_type?: string;
+  company_type?: "PRIVATE_LIMITED";
   financial_year_end?: string | null;
   revenue_tier?: string | null;
   assigned_staff_id?: string | null;
