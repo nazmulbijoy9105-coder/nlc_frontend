@@ -64,6 +64,7 @@ export default function AddCompanyPage() {
     try {
       await companiesApi.create({
         ...form,
+        company_type: 'PRIVATE_LIMITED',
         company_name: form.company_name.trim(),
         registration_number: form.registration_number.trim(),
         incorporation_date: form.incorporation_date,
@@ -195,13 +196,9 @@ export default function AddCompanyPage() {
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 20, marginTop: 20 }}>
                   <div>
-                    <label style={labelStyle}>Company Type *</label>
-                    <select value={form.company_type} onChange={e => setForm(f => ({ ...f, company_type: e.target.value }))} style={inputStyle}>
-                      <option value="PRIVATE_LIMITED">Private Limited</option>
-                      <option value="PUBLIC_LIMITED">Public Limited</option>
-                      <option value="ONE_PERSON">One Person</option>
-                      <option value="FOREIGN_BRANCH">Foreign Branch</option>
-                    </select>
+                    <label style={labelStyle}>Company Type</label>
+                    <div role="status" aria-readonly="true" style={inputStyle}>Private Limited</div>
+                    <input type="hidden" name="company_type" value="PRIVATE_LIMITED" />
                   </div>
                   <div>
                     <label style={labelStyle}>Incorporation Date *</label>
