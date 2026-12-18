@@ -478,3 +478,10 @@ test("company registration is fixed to Private Limited and cannot submit another
   assert.doesNotMatch(page, /<option value="PUBLIC_LIMITED">|<option value="ONE_PERSON">|<option value="FOREIGN_BRANCH">/);
   assert.doesNotMatch(page, /<select value={form\.company_type}/);
 });
+
+test("frontend company API contracts expose only PRIVATE_LIMITED as an NLC company type", () => {
+  const contracts = read("types/api-contracts.ts");
+  assert.match(contracts, /company_type: "PRIVATE_LIMITED"/);
+  assert.match(contracts, /company_type\?: "PRIVATE_LIMITED"/);
+  assert.doesNotMatch(contracts, /company_type[^\n]*(PUBLIC_LIMITED|ONE_PERSON|FOREIGN_BRANCH)/);
+});
