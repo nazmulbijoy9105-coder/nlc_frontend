@@ -197,7 +197,7 @@ export default function AddCompanyPage() {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 20, marginTop: 20 }}>
                   <div>
                     <label style={labelStyle}>Company Type</label>
-                    <div role="status" aria-readonly="true" style={inputStyle}>Private Limited</div>
+                    <div aria-label="Company type: Private Limited" style={inputStyle}>Private Limited</div>
                     <input type="hidden" name="company_type" value="PRIVATE_LIMITED" />
                   </div>
                   <div>
