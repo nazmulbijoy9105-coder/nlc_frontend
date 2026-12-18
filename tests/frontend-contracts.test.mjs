@@ -470,3 +470,11 @@ test("frontend does not expose unavailable Articles verification or document-upl
   assert.doesNotMatch(api, /export const articlesApi/);
   assert.doesNotMatch(api, /articles-verification|articles-document/);
 });
+
+test("company registration is fixed to Private Limited and cannot submit another company type", () => {
+  const page = read("app/dashboard/companies/new/page.tsx");
+  assert.match(page, /Private Limited/);
+  assert.match(page, /company_type: 'PRIVATE_LIMITED'/);
+  assert.doesNotMatch(page, /<option value="PUBLIC_LIMITED">|<option value="ONE_PERSON">|<option value="FOREIGN_BRANCH">/);
+  assert.doesNotMatch(page, /<select value={form\.company_type}/);
+});
