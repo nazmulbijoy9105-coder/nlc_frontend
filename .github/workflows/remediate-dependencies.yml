@@ -1,6 +1,7 @@
 name: Remediate frontend dependency tree
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - fix/legal-provenance-calendar-20261224
