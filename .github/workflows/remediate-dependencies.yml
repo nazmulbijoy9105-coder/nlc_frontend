@@ -1,0 +1,48 @@
+name: Remediate frontend dependency tree
+
+on:
+  push:
+    branches:
+      - fix/legal-provenance-calendar-20261224
+
+permissions:
+  contents: write
+
+concurrency:
+  group: frontend-dependency-remediation
+  cancel-in-progress: false
+
+jobs:
+  remediate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked dependency tree
+        run: npm ci
+      - name: Apply non-breaking security updates
+        run: npm audit fix
+      - name: Require zero reported vulnerabilities
+        run: npm audit --audit-level=low
+      - name: Run frontend verification
+        run: |
+          npm run test:contracts
+          npm run lint
+          npx tsc --noEmit
+          npm run build
+      - name: Commit regenerated dependency lock
+        run: |
+          if git diff --quiet -- package.json package-lock.json; then
+            echo "No dependency changes were required."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "fix(deps): apply compatible security updates"
+          git push origin HEAD:${{ github.ref_name }}
