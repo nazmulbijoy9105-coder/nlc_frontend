@@ -174,6 +174,24 @@ test("calendar UI reflects the backend legal-release gate and exact event respon
   assert.match(page, /This does not mean the company has no filing obligations/);
   assert.match(page, /legal_rule_id/);
   assert.match(page, /legal_source_version/);
+  assert.match(page, /legal_manifest_sha256/);
+  assert.match(page, /Manifest SHA-256/);
+  assert.match(page, /does not, by itself, prove that the legal source is authentic/);
+  assert.match(api, /legal_manifest_sha256/);
+});
+
+test("company fact API exposes typed, evidence-backed assertion and verification routes", () => {
+  const api = read("lib/api.ts");
+  const contracts = read("types/api-contracts.ts");
+  assert.match(api, /export const companyFactsApi =/);
+  assert.match(api, /\\/api\\/v1\\/documents\\/facts\\/company/);
+  assert.match(api, /\\/api\\/v1\\/documents\\/facts\\/document/);
+  assert.match(api, /\\/api\\/v1\\/documents\\/facts\\//);
+  assert.match(contracts, /interface CompanyFactApiResponse/);
+  assert.match(contracts, /interface CompanyFactDocumentRequest/);
+  assert.match(contracts, /interface CompanyFactVerificationRequest/);
+  assert.match(contracts, /AUTHORIZED_DOCUMENT_BACKED/);
+  assert.match(contracts, /verification_status/);
 });
 
 test("legal staff rescue list requires a company scope", () => {
