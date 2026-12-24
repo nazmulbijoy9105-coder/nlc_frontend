@@ -124,6 +124,47 @@ export interface DocumentApiResponse {
   is_client_visible: boolean; status: string; approved_by_id: string | null; approved_at: string | null;
   client_released_at: string | null; has_pdf: boolean; created_at: string; notes: string | null;
 }
+export interface CompanyFactApiResponse {
+  fact_id: string;
+  company_id: string;
+  fact_key: string;
+  fact_value: unknown;
+  trust_level: "USER_ASSERTED" | "AUTHORIZED_DOCUMENT_BACKED" | "AUTHORIZED_REFERENCE_BACKED";
+  verification_status: "UNVERIFIED" | "VERIFIED" | "REJECTED" | "SUPERSEDED";
+  asserted_by: string;
+  observed_on: string;
+  source_reference: string | null;
+  source_type: string | null;
+  source_date: string | null;
+  source_issuer: string | null;
+  document_id: string | null;
+  authorized_uploader_id: string | null;
+  uploaded_at: string | null;
+  verified_by: string | null;
+  verified_at: string | null;
+  verification_note: string | null;
+  finding_disclosure?: string | null;
+  disclosure?: string | null;
+}
+export interface CompanyFactAssertionRequest {
+  fact_key: string;
+  fact_value: unknown;
+  observed_on: string;
+  source_type: string;
+  source_reference: string;
+  source_date: string;
+  source_issuer: string;
+}
+export interface CompanyFactDocumentRequest {
+  fact_key: string;
+  fact_value: unknown;
+  observed_on: string;
+}
+export interface CompanyFactVerificationRequest {
+  decision: "VERIFIED" | "REJECTED";
+  note?: string | null;
+}
+
 export interface DocumentTemplateResponse {
   template_name: string; document_type: string; description: string | null;
   required_placeholders: string[]; optional_placeholders: string[] | null; is_active: boolean;
