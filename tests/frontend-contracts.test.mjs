@@ -194,6 +194,18 @@ test("company fact API exposes typed, evidence-backed assertion and verification
   assert.match(contracts, /verification_status/);
 });
 
+test("company facts page separates source verification from legal approval and withholds unverified decisions", () => {
+  const page = read("app/dashboard/companies/[id]/facts/page.tsx");
+  const profile = read("app/dashboard/companies/[id]/page.tsx");
+  assert.match(page, /companyFactsApi\.listByCompany/);
+  assert.match(page, /companyFactsApi\.verify/);
+  assert.match(page, /REVIEW_ROLES/);
+  assert.match(page, /source_type && fact\.source_reference && fact\.source_date && fact\.source_issuer/);
+  assert.match(page, /does not by itself approve a statutory rule/);
+  assert.match(page, /not proof that the company has no legal obligations/);
+  assert.match(profile, /Facts & Sources/);
+});
+
 test("legal staff rescue list requires a company scope", () => {
   const page = read("app/dashboard/rescue/page.tsx");
   assert.match(page, /role === "LEGAL_STAFF" && !companyId/);
