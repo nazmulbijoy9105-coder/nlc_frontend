@@ -51,6 +51,7 @@ jobs:
       # Exercise the deployed frontend's same-origin API proxy and the live
       # backend's browser CORS contract. This is separate from local build tests.
       - name: Smoke-test deployed frontend against deployed backend
+        if: github.event_name == 'push'
         env:
           NLC_FRONTEND_URL: https://nlc-frontend.vercel.app
           NLC_BACKEND_URL: https://nlc-platform.onrender.com

@@ -174,6 +174,36 @@ test("calendar UI reflects the backend legal-release gate and exact event respon
   assert.match(page, /This does not mean the company has no filing obligations/);
   assert.match(page, /legal_rule_id/);
   assert.match(page, /legal_source_version/);
+  assert.match(page, /legal_manifest_sha256/);
+  assert.match(page, /Manifest SHA-256/);
+  assert.match(page, /does not, by itself, prove that the legal source is authentic/);
+  assert.match(api, /legal_manifest_sha256/);
+});
+
+test("company fact API exposes typed, evidence-backed assertion and verification routes", () => {
+  const api = read("lib/api.ts");
+  const contracts = read("types/api-contracts.ts");
+  assert.match(api, /export const companyFactsApi =/);
+  assert.ok(api.includes("/api/v1/documents/facts/company/"));
+  assert.ok(api.includes("/api/v1/documents/facts/document/"));
+  assert.ok(api.includes("/api/v1/documents/facts/"));
+  assert.match(contracts, /interface CompanyFactApiResponse/);
+  assert.match(contracts, /interface CompanyFactDocumentRequest/);
+  assert.match(contracts, /interface CompanyFactVerificationRequest/);
+  assert.match(contracts, /AUTHORIZED_DOCUMENT_BACKED/);
+  assert.match(contracts, /verification_status/);
+});
+
+test("company facts page separates source verification from legal approval and withholds unverified decisions", () => {
+  const page = read("app/dashboard/companies/[id]/facts/page.tsx");
+  const profile = read("app/dashboard/companies/[id]/page.tsx");
+  assert.match(page, /companyFactsApi\.listByCompany/);
+  assert.match(page, /companyFactsApi\.verify/);
+  assert.match(page, /REVIEW_ROLES/);
+  assert.match(page, /source_type && fact\.source_reference && fact\.source_date && fact\.source_issuer/);
+  assert.match(page, /does not by itself approve a statutory rule/);
+  assert.match(page, /not proof that the company has no legal obligations/);
+  assert.match(profile, /Facts & Sources/);
 });
 
 test("legal staff rescue list requires a company scope", () => {

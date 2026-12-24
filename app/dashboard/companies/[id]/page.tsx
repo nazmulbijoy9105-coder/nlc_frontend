@@ -169,6 +169,7 @@ export default function CompanyProfilePage() {
           </div>
           <div style={{display:'flex',gap:10,flexWrap:'wrap'}}>
             <button className="nlc-btn-secondary" onClick={()=>router.push('/dashboard/companies/' + id + '/articles')}>Articles Review</button>
+            <button className="nlc-btn-secondary" onClick={()=>router.push('/dashboard/companies/' + id + '/facts')}>Facts & Sources</button>
             {!isClient && <button className="nlc-btn-danger" onClick={()=>router.push('/dashboard/rescue?company_id=' + id)}>Rescue Plan</button>}
             <button style={{background:'#0f233c',color:'#C9A84C',border:'1px solid rgba(201,168,76,.3)',padding:'8px 14px',borderRadius:7,fontSize:12,cursor:'pointer',fontFamily:"'DM Sans',sans-serif"}} onClick={async()=>{setActionError(null);try{await companiesApi.downloadPDF(id)}catch(e){setActionError(e instanceof Error?e.message:'PDF download failed.')}}}>Download PDF</button>
             {!isClient && <button className="nlc-btn-primary" onClick={async()=>{setActionError(null);try{await companiesApi.evaluate(id);await load()}catch(e){setActionError(e instanceof Error?e.message:'Re-evaluation failed.')}}}>Re-evaluate</button>}

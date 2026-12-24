@@ -14,6 +14,7 @@ interface CalendarEvent {
   statutory_basis: string | null;
   legal_rule_id: string | null;
   legal_source_version: string | null;
+  legal_manifest_sha256: string | null;
 }
 
 export default function CompanyCalendarPage() {
@@ -102,7 +103,22 @@ export default function CompanyCalendarPage() {
                 <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium">{event.status || "Scheduled"}</span>
               </div>
               <p className="mt-2 text-xs text-gray-600">{event.description}</p><p className="mt-3 text-xs text-gray-500"><strong>Statutory basis:</strong> {event.statutory_basis || "Not recorded"}</p>
-              {(event.legal_rule_id || event.legal_source_version) && <p className="mt-2 text-xs text-gray-500">Rule: {event.legal_rule_id || "Not recorded"} · Source version: {event.legal_source_version || "Not recorded"}</p>}
+              {(event.legal_rule_id || event.legal_source_version || event.legal_manifest_sha256) && (
+                <section aria-label="Legal source provenance" className="mt-3 rounded-md border border-slate-200 bg-slate-50 p-3">
+                  <h3 className="text-xs font-semibold text-slate-700">Legal source provenance</h3>
+                  <dl className="mt-2 grid gap-1 text-xs text-slate-600">
+                    <div><dt className="inline font-medium">Rule ID: </dt><dd className="inline">{event.legal_rule_id || "Not recorded"}</dd></div>
+                    <div><dt className="inline font-medium">Source version: </dt><dd className="inline">{event.legal_source_version || "Not recorded"}</dd></div>
+                    <div>
+                      <dt className="font-medium">Manifest SHA-256</dt>
+                      <dd className="mt-1 break-all font-mono text-[11px]">{event.legal_manifest_sha256 || "Not available"}</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-2 text-[11px] leading-5 text-slate-500">
+                    A manifest hash identifies the recorded manifest bytes. It does not, by itself, prove that the legal source is authentic, in force, applicable, or approved by Bangladesh counsel.
+                  </p>
+                </section>
+              )}
             </article>
           ))}
         </div>

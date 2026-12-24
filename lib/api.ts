@@ -3,7 +3,7 @@ import { ApiError } from "@/lib/api-errors";
 export { ApiError };
 import { API_BASE } from "@/lib/api-config";
 import { requestApiResponse, downloadAuthenticatedFile, uploadAuthenticatedFile } from "@/lib/api-transport";
-import type { CompanyApiResponse, CompanyCreateRequest, CompanyUpdateRequest, AGMCreateRequest, AuditCreateRequest, AnnualReturnCreateRequest, AGMRecord, AuditRecord, AnnualReturnRecord, FilingPortfolioResponse, DocumentApiResponse, DocumentTemplateResponse, DocumentGenerateRequest, DocumentGenerateResponse, ApiMessageResponse } from "@/types/api-contracts";
+import type { CompanyApiResponse, CompanyCreateRequest, CompanyUpdateRequest, AGMCreateRequest, AuditCreateRequest, AnnualReturnCreateRequest, AGMRecord, AuditRecord, AnnualReturnRecord, FilingPortfolioResponse, DocumentApiResponse, DocumentTemplateResponse, DocumentGenerateRequest, DocumentGenerateResponse, CompanyFactApiResponse, CompanyFactAssertionRequest, CompanyFactDocumentRequest, CompanyFactVerificationRequest, ApiMessageResponse } from "@/types/api-contracts";
 
 type RequestOptions = { auth?: boolean };
 
@@ -191,6 +191,17 @@ export const documentsApi = {
     link.click();
     link.remove();
   },
+};
+
+export const companyFactsApi = {
+  listByCompany: (companyId: string) =>
+    api.get<CompanyFactApiResponse[]>("/api/v1/documents/facts/company/" + encodeURIComponent(companyId)),
+  assert: (companyId: string, data: CompanyFactAssertionRequest) =>
+    api.post<CompanyFactApiResponse>("/api/v1/documents/facts/company/" + encodeURIComponent(companyId), data),
+  linkDocument: (documentId: string, data: CompanyFactDocumentRequest) =>
+    api.post<CompanyFactApiResponse>("/api/v1/documents/facts/document/" + encodeURIComponent(documentId), data),
+  verify: (factId: string, data: CompanyFactVerificationRequest) =>
+    api.post<CompanyFactApiResponse>("/api/v1/documents/facts/" + encodeURIComponent(factId) + "/verify", data),
 };
 
 export const calendarApi = {
