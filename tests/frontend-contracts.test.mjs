@@ -184,9 +184,9 @@ test("company fact API exposes typed, evidence-backed assertion and verification
   const api = read("lib/api.ts");
   const contracts = read("types/api-contracts.ts");
   assert.match(api, /export const companyFactsApi =/);
-  assert.match(api, /\\/api\\/v1\\/documents\\/facts\\/company/);
-  assert.match(api, /\\/api\\/v1\\/documents\\/facts\\/document/);
-  assert.match(api, /\\/api\\/v1\\/documents\\/facts\\//);
+  assert.ok(api.includes("/api/v1/documents/facts/company/"));
+  assert.ok(api.includes("/api/v1/documents/facts/document/"));
+  assert.ok(api.includes("/api/v1/documents/facts/"));
   assert.match(contracts, /interface CompanyFactApiResponse/);
   assert.match(contracts, /interface CompanyFactDocumentRequest/);
   assert.match(contracts, /interface CompanyFactVerificationRequest/);
