@@ -25,7 +25,16 @@ export interface User {
   totp_enabled: boolean
 }
 
+export interface InformationalFlag {
+  rule_id: string
+  scope: 'PARTIAL' | 'OUT_OF_SCOPE'
+  evaluation_state: string
+  reason?: string | null
+  description?: string | null
+}
+
 export interface ScoreBreakdown {
+  informational_flags?: InformationalFlag[]
   /** Headline score 0-100 when product scoring is released; null when withheld. */
   final_score: number | null
   risk_band: Band
